@@ -1,0 +1,4 @@
+.vercel/
+*.before-unslop.*
+node_modules/
+.DS_Store
