@@ -98,135 +98,135 @@
   /* ---------- Service detail dialog ---------- */
   const serviceData = {
   "web": {
-    "pillar": "Build",
+    "pillar": "Design",
     "title": "Blueprint Editor",
     "tagline": "Visually program backend logic with connected execution and data nodes.",
     "list": [
-      "Visually program backend logic with connected execution and data nodes.",
-      "Part of the BlueLizard product direction",
-      "Availability varies as development progresses"
+      "Connect execution and data pins",
+      "Define typed arguments, variables and control flow",
+      "Organise reusable functions as visual blueprints"
     ],
-    "fit": "You want more visibility and control over backend engineering.",
+    "fit": "You want to understand business logic without tracing dozens of files.",
     "select": "Blueprint Editor"
   },
   "ads": {
-    "pillar": "Grow",
+    "pillar": "Compile",
     "title": "Code Generation",
     "tagline": "Compile structured blueprints into real backend projects.",
     "list": [
-      "Compile structured blueprints into real backend projects.",
-      "Part of the BlueLizard product direction",
-      "Availability varies as development progresses"
+      "Translate validated graphs into TypeScript",
+      "Assemble backend modules and configuration",
+      "Inspect and export the resulting code"
     ],
-    "fit": "You want more visibility and control over backend engineering.",
+    "fit": "You want visual development without a closed runtime.",
     "select": "Code Generation"
   },
   "uiux": {
-    "pillar": "Build",
+    "pillar": "Design",
     "title": "Architecture Designer",
     "tagline": "Model modules and dependencies in a visual workspace.",
     "list": [
-      "Model modules and dependencies in a visual workspace.",
-      "Part of the BlueLizard product direction",
-      "Availability varies as development progresses"
+      "Map services, modules and dependencies",
+      "Keep architecture separate from function graphs",
+      "Make the relationship between components visible"
     ],
-    "fit": "You want more visibility and control over backend engineering.",
+    "fit": "Your backend is becoming difficult to reason about.",
     "select": "Architecture Designer"
   },
   "cro": {
-    "pillar": "Grow",
+    "pillar": "Compile",
     "title": "Graph Validation",
     "tagline": "Check graph structure and types before compilation.",
     "list": [
-      "Check graph structure and types before compilation.",
-      "Part of the BlueLizard product direction",
-      "Availability varies as development progresses"
+      "Validate node connections and required input",
+      "Check data types and execution rules",
+      "Surface graph errors before generation"
     ],
-    "fit": "You want more visibility and control over backend engineering.",
+    "fit": "You want to catch inconsistent logic earlier.",
     "select": "Graph Validation"
   },
   "app": {
-    "pillar": "Build",
+    "pillar": "Design",
     "title": "API Designer",
     "tagline": "Define endpoints, inputs and responses.",
     "list": [
-      "Define endpoints, inputs and responses.",
-      "Part of the BlueLizard product direction",
-      "Availability varies as development progresses"
+      "Model REST endpoints and methods",
+      "Define request inputs and validation",
+      "Connect endpoint logic to responses"
     ],
-    "fit": "You want more visibility and control over backend engineering.",
+    "fit": "You are building APIs that need clear contracts.",
     "select": "API Designer"
   },
   "copy": {
-    "pillar": "Grow",
+    "pillar": "Compile",
     "title": "Reusable Functions",
     "tagline": "Encapsulate logic and reuse it across your backend.",
     "list": [
-      "Encapsulate logic and reuse it across your backend.",
-      "Part of the BlueLizard product direction",
-      "Availability varies as development progresses"
+      "Define function arguments and return types",
+      "Package common backend operations",
+      "Reuse logic across modules"
     ],
-    "fit": "You want more visibility and control over backend engineering.",
+    "fit": "You find yourself implementing the same behavior repeatedly.",
     "select": "Reusable Functions"
   },
   "software": {
-    "pillar": "Build",
+    "pillar": "Design",
     "title": "Database Designer",
     "tagline": "Model data and connect database operations.",
     "list": [
-      "Model data and connect database operations.",
-      "Part of the BlueLizard product direction",
-      "Availability varies as development progresses"
+      "Model tables, relationships and constraints",
+      "Connect queries to backend logic",
+      "Plan database integration and schema changes"
     ],
-    "fit": "You want more visibility and control over backend engineering.",
+    "fit": "Your data model needs to stay understandable as it evolves.",
     "select": "Database Designer"
   },
   "content": {
-    "pillar": "Grow",
+    "pillar": "Compile",
     "title": "Authentication & Security",
     "tagline": "Design identity, permissions and security logic.",
     "list": [
-      "Design identity, permissions and security logic.",
-      "Part of the BlueLizard product direction",
-      "Availability varies as development progresses"
+      "Design login and authentication flows",
+      "Model roles and access rules",
+      "Compose validation and security middleware"
     ],
-    "fit": "You want more visibility and control over backend engineering.",
+    "fit": "You need identity and permission logic that is visible and reviewable.",
     "select": "Authentication & Security"
   },
   "ai": {
-    "pillar": "Build",
+    "pillar": "Design",
     "title": "AI & MCP Integration",
     "tagline": "Let compatible AI assistants work with structured backend models.",
     "list": [
-      "Let compatible AI assistants work with structured backend models.",
-      "Part of the BlueLizard product direction",
-      "Availability varies as development progresses"
+      "Expose structured architecture through MCP",
+      "Let compatible agents propose blueprint changes",
+      "Review and validate changes before generating code"
     ],
-    "fit": "You want more visibility and control over backend engineering.",
+    "fit": "You want AI assistance without losing architectural control.",
     "select": "AI & MCP Integration"
   },
   "video": {
-    "pillar": "Scale",
+    "pillar": "Extend",
     "title": "Deployment & CLI",
     "tagline": "Work toward portable projects and local development workflows.",
     "list": [
-      "Work toward portable projects and local development workflows.",
-      "Part of the BlueLizard product direction",
-      "Availability varies as development progresses"
+      "Work on filesystem-based projects",
+      "Build and export backend code",
+      "Explore containerised deployment and local CLI workflows"
     ],
-    "fit": "You want more visibility and control over backend engineering.",
+    "fit": "You want to use existing tools and infrastructure.",
     "select": "Deployment & CLI"
   },
   "social": {
-    "pillar": "Scale",
+    "pillar": "Extend",
     "title": "Custom Nodes",
     "tagline": "Extend the editor with developer-defined logic.",
     "list": [
-      "Extend the editor with developer-defined logic.",
-      "Part of the BlueLizard product direction",
-      "Availability varies as development progresses"
+      "Define application-specific nodes",
+      "Reuse custom functionality",
+      "Extend beyond built-in engineering primitives"
     ],
-    "fit": "You want more visibility and control over backend engineering.",
+    "fit": "You need freedom beyond standard components.",
     "select": "Custom Nodes"
   }
 };
@@ -381,7 +381,7 @@
       let message = '';
       if (key === 'name' && value.length < 2) message = 'Please tell us your name.';
       if (key === 'email' && !emailPattern.test(value)) message = 'Enter a valid email address.';
-      if (key === 'service' && !value) message = 'Choose the service you’re interested in.';
+      if (key === 'service' && !value) message = 'Choose the capability you’re interested in.';
       if (key === 'message' && value.length < 12) message = 'A line or two about the project helps us reply usefully.';
       setError(field, message);
       return !message;
