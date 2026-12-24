@@ -340,6 +340,36 @@
         }
       });
     });
+
+    // Progress through Design → Compile → Own as the user scrolls through the section.
+    // The tabs remain clickable, so the interaction works with both scroll and touch.
+    const approachSection = $('#approach');
+    let autoStage = '';
+    const syncStageToScroll = () => {
+      if (!approachSection || !approachTabs.length) return;
+      const rect = approachSection.getBoundingClientRect();
+      const viewport = window.innerHeight || document.documentElement.clientHeight;
+      const sectionTravel = Math.max(1, rect.height - viewport * 0.55);
+      const progress = Math.min(1, Math.max(0, (-rect.top + viewport * 0.22) / sectionTravel));
+      const stageIndex = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
+      const stage = approachTabs[stageIndex]?.dataset.stage;
+      if (stage && stage !== autoStage) {
+        autoStage = stage;
+        activateStage(stage);
+      }
+    };
+    let scrollTick = false;
+    const handleApproachScroll = () => {
+      if (scrollTick) return;
+      scrollTick = true;
+      window.requestAnimationFrame(() => {
+        scrollTick = false;
+        syncStageToScroll();
+      });
+    };
+    window.addEventListener('scroll', handleApproachScroll, { passive: true });
+    window.addEventListener('resize', syncStageToScroll);
+    syncStageToScroll();
   }
 
   /* ---------- FAQ (single-open accordion) ---------- */
