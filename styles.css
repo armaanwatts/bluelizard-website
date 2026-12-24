@@ -2530,3 +2530,12 @@ em { font-style: normal; }
   .process-card-copy h3 { font-size: 1.08rem; }
   .process-card-copy p { font-size: 0.72rem; }
 }
+
+
+/* Header logo visibility */
+.brand img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+.site-header.is-scrolled .brand img { height: 38px; }
