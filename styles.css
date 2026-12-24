@@ -2320,3 +2320,61 @@ em { font-style: normal; }
   .process-visual { height: 148px; margin-bottom: -8px; }
   .process-card-copy { min-height: 0; padding: 21px 15px 15px; }
 }
+
+
+/* Compact centered workflow board */
+.process-board-wrap {
+  max-width: 1030px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+.process-board {
+  max-width: 900px;
+  margin: 0 auto;
+  gap: 24px;
+}
+.process-card {
+  min-height: 0;
+  padding: 14px;
+  border-radius: 22px;
+}
+.process-card-top { padding: 3px 4px 0; }
+.process-card-glyph { width: 30px; height: 30px; }
+.process-visual {
+  height: 150px;
+  margin: 10px 0 -8px;
+}
+.process-card-copy {
+  min-height: 112px;
+  padding: 20px 16px 16px;
+}
+.process-card-copy h3 {
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+}
+.process-card-rule { margin: 9px 0 9px; }
+.process-card-copy p {
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.process-annotation {
+  max-width: 118px;
+  font-size: 0.76rem;
+  opacity: 0.72;
+}
+.process-annotation-one { left: -4px; top: 17%; }
+.process-annotation-two { right: -4px; top: 17%; }
+.process-annotation-three { left: -4px; bottom: 15%; }
+.process-annotation-four { right: -4px; bottom: 15%; }
+
+@media (max-width: 900px) {
+  .process-board-wrap { max-width: 760px; padding: 0 24px; }
+}
+@media (max-width: 640px) {
+  .process-board-wrap { padding: 0; }
+  .process-board { gap: 16px; }
+  .process-card { padding: 11px; border-radius: 18px; }
+  .process-visual { height: 132px; }
+  .process-card-copy { padding: 18px 14px 14px; }
+  .process-card-copy h3 { font-size: 1.3rem; }
+  .process-card-copy p { font-size: 0.8rem; }
+}
