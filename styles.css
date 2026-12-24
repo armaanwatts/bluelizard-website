@@ -2629,3 +2629,79 @@ em { font-style: normal; }
   .bento-quote .quote-text { max-width: 100%; }
   .bento-quote .quote-by { align-self: flex-end; }
 }
+
+
+/* Developer and tester feedback */
+.feedback { background: var(--cloud); }
+.feedback-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 46px;
+}
+.feedback-card {
+  position: relative;
+  min-height: 290px;
+  padding: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(7, 17, 31, 0.1);
+  border-radius: 24px;
+  box-shadow: 0 16px 34px rgba(7, 17, 31, 0.07);
+}
+.feedback-card-blue { background: #e8f3ff; }
+.feedback-card-lime { background: #edffd2; }
+.feedback-card-dark { background: var(--ink); color: #fff; }
+.feedback-label {
+  display: block;
+  color: rgba(7, 17, 31, 0.58);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.feedback-card-dark .feedback-label { color: rgba(255, 255, 255, 0.62); }
+.feedback-mark {
+  margin: 24px 0 20px;
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.08em;
+}
+.feedback-card-lime .feedback-mark { color: #5b871c; }
+.feedback-card-dark .feedback-mark { color: #c4ff26; }
+.feedback-card h3 {
+  max-width: 280px;
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+  letter-spacing: -0.04em;
+}
+.feedback-card p {
+  max-width: 350px;
+  margin: 0;
+  color: rgba(7, 17, 31, 0.68);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.feedback-card-dark p { color: rgba(255, 255, 255, 0.7); }
+.feedback-status,
+.feedback-link {
+  position: absolute;
+  bottom: 24px;
+  left: 26px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.feedback-status { color: rgba(7, 17, 31, 0.58); }
+.feedback-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #c4ff26;
+  text-decoration: none;
+}
+.feedback-link:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  .feedback-grid { grid-template-columns: 1fr; margin-top: 32px; }
+  .feedback-card { min-height: 250px; }
+}
