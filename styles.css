@@ -2563,3 +2563,14 @@ em { font-style: normal; }
 }
 .founder-linkedin:hover { text-decoration: underline; }
 .founder-linkedin .icon { width: 14px; height: 14px; }
+
+
+/* Tighten quote card spacing */
+.bento-quote {
+  min-height: 0;
+  padding: 26px 32px;
+  gap: 14px;
+  justify-content: flex-start;
+}
+.bento-quote .quote-text { margin: 0; }
+.bento-quote .quote-by { margin-top: 2px; }
