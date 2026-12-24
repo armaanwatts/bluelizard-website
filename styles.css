@@ -1949,3 +1949,39 @@ em { font-style: normal; }
 @media (max-width: 767px) {
   .hero-bg { background-image: url('assets/hero-sky-mobile.jpg'); }
 }
+
+
+/* Founder profile avatars */
+.founder-avatar {
+  width: clamp(96px, 13vw, 152px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 0 auto;
+  font-size: clamp(2.6rem, 5.5vw, 5.2rem);
+  font-weight: 800;
+  letter-spacing: -0.1em;
+  line-height: 1;
+  border: 1px solid rgba(16, 26, 43, 0.14);
+  box-shadow: 0 16px 34px rgba(16, 26, 43, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.founder-avatar-aw {
+  background: linear-gradient(145deg, #e7f1ff 0%, #bed9ff 100%);
+  color: #10234d;
+}
+
+.founder-avatar-sp {
+  background: linear-gradient(145deg, #30415e 0%, #111b2e 100%);
+  color: #f5f8ff;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 16px 34px rgba(2, 8, 20, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 640px) {
+  .founder-avatar {
+    width: 104px;
+    font-size: 3.15rem;
+  }
+}
