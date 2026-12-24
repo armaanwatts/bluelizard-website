@@ -2175,3 +2175,63 @@ em { font-style: normal; }
   .code-window b { margin-top: 8px; font-size: 0.78rem; }
   .code-window small { font-size: 0.65rem; }
 }
+
+
+/* Combined founders card */
+.bento-stat-founders {
+  grid-column: span 6;
+  background: var(--sky);
+  color: var(--ink);
+}
+.bento-stat-founders .bento-stat-head { margin-bottom: 4px; }
+.founder-count {
+  color: rgba(7, 17, 31, 0.58);
+  font-size: 0.72rem;
+}
+.founder-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 28px);
+  margin-top: auto;
+}
+.founder-person {
+  min-width: 0;
+  padding-top: 8px;
+}
+.founder-person .founder-avatar {
+  width: clamp(72px, 8vw, 108px);
+  margin-bottom: 18px;
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+}
+.founder-person-info h3 {
+  margin: 0 0 5px;
+  font-size: clamp(0.95rem, 1.45vw, 1.18rem);
+  letter-spacing: -0.035em;
+}
+.founder-person-info p {
+  margin: 0 0 7px;
+  color: rgba(7, 17, 31, 0.66);
+  font-size: 0.8rem;
+}
+.bento-stat-founders .founder-email {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: rgba(7, 17, 31, 0.68);
+  font-size: 0.68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bento-quote {
+  grid-column: span 12;
+}
+@media (max-width: 760px) {
+  .bento-stat-founders { grid-column: span 12; }
+  .founder-person .founder-avatar { width: 78px; font-size: 2.15rem; }
+  .founder-person-info h3 { font-size: 1rem; }
+}
+@media (max-width: 520px) {
+  .founder-pair { grid-template-columns: 1fr; gap: 22px; }
+  .founder-person { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 14px; }
+  .founder-person .founder-avatar { grid-row: 1 / span 3; margin: 0; }
+}
