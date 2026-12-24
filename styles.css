@@ -2595,3 +2595,10 @@ em { font-style: normal; }
   align-self: flex-start;
   margin-left: 0;
 }
+
+
+/* Quote left, team attribution right */
+.bento-quote .quote-by {
+  align-self: flex-end;
+  margin-left: auto;
+}
