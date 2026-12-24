@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
 <link rel="preload" as="font" href="assets/fonts/BricolageGrotesque-normal-200-800.woff2" type="font/woff2" crossorigin/>
 <link rel="preload" as="font" href="assets/fonts/Manrope-normal-400-800.woff2" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="styles.css?v=20261224-13"/>
+<link rel="stylesheet" href="styles.css?v=20261224-14"/>
 </head>
 <body class="careers-page">
 <header class="site-header">
@@ -43,6 +43,10 @@
 </div>
 </section>
 
+<section class="careers-visual section-sm" aria-label="BlueLizard hiring">
+<div class="container"><img class="careers-hiring-banner" src="assets/careers/we-are-hiring.jpeg" alt="BlueLizard is hiring" loading="lazy"/></div>
+</section>
+
 <section class="section careers-roles" id="open-roles">
 <div class="container">
 <div class="section-head split">
@@ -55,32 +59,36 @@
 </div>
 </div>
 <article class="career-role">
-<div class="career-role-top">
-<span class="career-role-number">01</span>
-<span class="career-role-status">Open now</span>
-</div>
-<div class="career-role-main">
-<div>
-<h3>Business Development Intern</h3>
-<p class="career-role-meta">Remote · 3 months · 6–8 PM IST, Monday to Friday</p>
-</div>
-<a class="btn btn-dark btn-sm" href="mailto:Careers@bluelizard.sbs?subject=Application%20-%20Business%20Development%20Intern">Apply ↗</a>
-</div>
-<div class="career-role-grid">
-<div>
-<h4>What you’ll do</h4>
-<p>Find potential customers for BlueLizard, start thoughtful conversations and help set up product calls.</p>
-</div>
-<div>
-<h4>What we’re looking for</h4>
-<p>Clear communication, confidence reaching out to new people and curiosity about startups, software and builders.</p>
-</div>
-<div>
-<h4>Role details</h4>
-<p>Remote and commission-based. Compensation terms are shared transparently during the application process.</p>
-</div>
-</div>
+<div class="career-role-top"><span class="career-role-number">01</span><span class="career-role-status">Open now</span></div>
+<div class="career-role-main"><div><h3>Business Development Intern</h3><p class="career-role-meta">Remote · 3 months · 6–8 PM IST, Monday to Friday</p></div><a class="btn btn-dark btn-sm" href="#apply">Apply ↘</a></div>
+<div class="career-role-grid"><div><h4>What you’ll do</h4><p>Find potential customers for BlueLizard, start thoughtful conversations and help set up product calls.</p></div><div><h4>What we’re looking for</h4><p>Clear communication, confidence reaching out to new people and curiosity about startups, software and builders.</p></div><div><h4>Role details</h4><p>Remote and commission-based. Compensation terms are shared transparently during the application process.</p></div></div>
 </article>
+
+<div class="career-openings">
+<article class="career-opening-card"><img src="assets/careers/software-testing-intern.jpeg" alt="Software Testing Intern role" loading="lazy"/><div class="career-opening-copy"><span>02 · Open now</span><h3>Software Testing Intern</h3><p>Find bugs before our customers do. Help us make every release more reliable.</p><small>Remote · 3 months · 6–8 PM IST · Unpaid · Certificate</small><a href="#apply">Apply for this role ↘</a></div></article>
+<article class="career-opening-card"><img src="assets/careers/frontend-developer-intern.jpeg" alt="Frontend Developer Intern role" loading="lazy"/><div class="career-opening-copy"><span>03 · Open now</span><h3>Frontend Developer Intern</h3><p>Build interfaces for our software products and turn thoughtful systems into clear experiences.</p><small>Remote · 3 months · 6–8 PM IST · Unpaid · Certificate</small><a href="#apply">Apply for this role ↘</a></div></article>
+<article class="career-opening-card"><img src="assets/careers/product-research-intern.jpeg" alt="Product Research Intern role" loading="lazy"/><div class="career-opening-copy"><span>04 · Open now</span><h3>Product Research Intern</h3><p>Discover problems worth building software for through research, interviews and sharp questions.</p><small>Remote · 3 months · 6–8 PM IST · Unpaid · Certificate</small><a href="#apply">Apply for this role ↘</a></div></article>
+<article class="career-opening-card"><img src="assets/careers/python-developer-intern.jpeg" alt="Python Developer Intern role" loading="lazy"/><div class="career-opening-copy"><span>05 · Open now</span><h3>Python Developer Intern</h3><p>Build video editing and automation tools with Python, APIs and a bias toward shipping.</p><small>Remote · 3 months · 6–8 PM IST · Unpaid · Certificate</small><a href="#apply">Apply for this role ↘</a></div></article>
+</div>
+</div>
+</section>
+
+<section class="section career-apply" id="apply">
+<div class="container">
+<div class="section-head split"><div class="section-head-main"><p class="eyebrow">Apply to BlueLizard</p><h2>Send us what you’re <em>building.</em></h2></div><div class="section-head-copy"><p>Share your details and a public resume or portfolio link. Your email client will prepare the application for Careers.</p></div></div>
+<form class="career-form" action="mailto:Careers@bluelizard.sbs?subject=BlueLizard%20careers%20application" method="post" enctype="text/plain">
+<div class="career-form-grid">
+<label class="career-form-field"><span>Name</span><input required name="Name" type="text" autocomplete="name" placeholder="Your full name"/></label>
+<label class="career-form-field"><span>Email</span><input required name="Email" type="email" autocomplete="email" placeholder="you@example.com"/></label>
+<label class="career-form-field"><span>College / Institute</span><input required name="College / Institute" type="text" placeholder="Where do you study?"/></label>
+<label class="career-form-field"><span>LinkedIn profile</span><input required name="LinkedIn profile" type="url" placeholder="https://linkedin.com/in/..."/></label>
+<label class="career-form-field"><span>GitHub profile</span><input required name="GitHub profile" type="url" placeholder="https://github.com/..."/></label>
+<label class="career-form-field"><span>Resume (PDF or website)</span><input required name="Resume / portfolio" type="url" placeholder="Public PDF, portfolio or personal site"/></label>
+<label class="career-form-field career-form-field-wide"><span>Role you’re applying for</span><select name="Role"><option>Business Development Intern</option><option>Software Testing Intern</option><option>Frontend Developer Intern</option><option>Product Research Intern</option><option>Python Developer Intern</option><option>General application</option></select></label>
+</div>
+<button class="btn btn-lime btn-lg" type="submit">Prepare application email <span class="btn-icon">↗</span></button>
+<p class="career-form-note">Please make sure your resume or portfolio link is public. Sending the form opens your default email client addressed to careers@bluelizard.sbs.</p>
+</form>
 </div>
 </section>
 
