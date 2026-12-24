@@ -2539,3 +2539,12 @@ em { font-style: normal; }
   object-fit: contain;
 }
 .site-header.is-scrolled .brand img { height: 38px; }
+
+
+/* Founder portrait treatment */
+.founder-person .founder-avatar {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  padding: 0;
+}
