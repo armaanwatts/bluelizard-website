@@ -2548,3 +2548,18 @@ em { font-style: normal; }
   object-position: center;
   padding: 0;
 }
+
+
+/* Founder social links */
+.founder-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+  color: var(--blue);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.founder-linkedin:hover { text-decoration: underline; }
+.founder-linkedin .icon { width: 14px; height: 14px; }
