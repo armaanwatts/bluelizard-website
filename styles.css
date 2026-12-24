@@ -2574,3 +2574,10 @@ em { font-style: normal; }
 }
 .bento-quote .quote-text { margin: 0; }
 .bento-quote .quote-by { margin-top: 2px; }
+
+
+/* Right-align quote attribution */
+.bento-quote .quote-by {
+  align-self: flex-end;
+  margin-left: auto;
+}
