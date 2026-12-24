@@ -2588,3 +2588,10 @@ em { font-style: normal; }
   position: relative;
   top: -12px;
 }
+
+
+/* Align team attribution with quote text */
+.bento-quote .quote-by {
+  align-self: flex-start;
+  margin-left: 0;
+}
