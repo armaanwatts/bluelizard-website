@@ -435,10 +435,10 @@
         'Sent from the BlueLizard website'
       ].join('\n');
 
-      const mailto = `mailto:contact@bluelizard.sbs?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailto = `mailto:Contact@bluelizard.sbs?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       if (formStatus) {
         formStatus.className = 'form-status is-visible';
-        formStatus.textContent = 'Your email app should now open with the brief ready to send. If it doesn’t, write to contact@bluelizard.sbs and we’ll take it from there.';
+        formStatus.textContent = 'Your email app should now open with the brief ready to send. If it doesn’t, write to Contact@bluelizard.sbs and we’ll take it from there.';
       }
       window.location.href = mailto;
     });
