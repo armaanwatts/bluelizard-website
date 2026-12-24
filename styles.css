@@ -2378,3 +2378,155 @@ em { font-style: normal; }
   .process-card-copy h3 { font-size: 1.3rem; }
   .process-card-copy p { font-size: 0.8rem; }
 }
+
+
+/* Pinned moodboard workflow treatment */
+.process {
+  background: #f7f7f5;
+  overflow: hidden;
+}
+.process-board-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 52px 64px;
+  border-radius: 34px;
+  background:
+    repeating-linear-gradient(0deg, rgba(15, 25, 40, 0.045) 0 1px, transparent 1px 56px),
+    #f7f7f5;
+}
+.process-board-wrap::before,
+.process-board-wrap::after {
+  position: absolute;
+  z-index: 0;
+  width: 950px;
+  height: 380px;
+  border: 1px dashed rgba(61, 74, 92, 0.24);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+.process-board-wrap::before {
+  left: -340px;
+  top: 300px;
+  transform: rotate(-17deg);
+}
+.process-board-wrap::after {
+  right: -380px;
+  bottom: 40px;
+  transform: rotate(16deg);
+}
+.process-board {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  gap: 54px 42px;
+}
+.process-card {
+  position: relative;
+  min-height: 0;
+  padding: 14px;
+  border: 1px solid rgba(20, 28, 42, 0.08);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 26px rgba(45, 51, 61, 0.13), 0 3px 4px rgba(45, 51, 61, 0.08);
+  transform: rotate(var(--card-tilt, -1.4deg));
+}
+.process-card:nth-child(2) { --card-tilt: 1.8deg; }
+.process-card:nth-child(3) { --card-tilt: -2deg; }
+.process-card:nth-child(4) { --card-tilt: 1.3deg; }
+.process-card::before {
+  position: absolute;
+  z-index: 5;
+  top: -21px;
+  left: 50%;
+  width: 25px;
+  height: 25px;
+  border: 2px solid rgba(13, 35, 60, 0.22);
+  border-radius: 50%;
+  background: var(--pin-color, #27ae60);
+  box-shadow: 0 7px 8px rgba(22, 27, 35, 0.2), inset -4px -5px 0 rgba(0, 0, 0, 0.14);
+  content: '';
+  transform: translateX(-50%);
+}
+.process-card::after {
+  position: absolute;
+  z-index: 4;
+  top: -7px;
+  left: calc(50% - 2px);
+  width: 5px;
+  height: 25px;
+  border-radius: 5px;
+  background: rgba(48, 54, 61, 0.45);
+  content: '';
+  transform: rotate(-17deg);
+}
+.process-card:nth-child(1) { --pin-color: #67d331; }
+.process-card:nth-child(2) { --pin-color: #ef4db5; }
+.process-card:nth-child(3) { --pin-color: #13c7b6; }
+.process-card:nth-child(4) { --pin-color: #1f82ee; }
+.process-card-top {
+  padding: 5px 5px 0;
+  color: #77808d;
+  font-size: 0.72rem;
+}
+.process-card-glyph {
+  width: 31px;
+  height: 31px;
+  background: #f4f5f6;
+  color: #1d2735;
+  font-size: 0.7rem;
+}
+.process-visual {
+  height: 156px;
+  margin: 10px 0 -9px;
+  border-radius: 13px 13px 8px 8px;
+  background: #fafafa;
+}
+.process-visual-design,
+.process-visual-connect,
+.process-visual-validate,
+.process-visual-compile { background: #fafafa; }
+.process-card-copy {
+  min-height: 112px;
+  padding: 20px 16px 16px;
+  border-radius: 11px;
+}
+.process-card-copy::before {
+  width: 34%;
+  height: 12px;
+  border-radius: 0 0 10px 0;
+  transform: translateY(-4px);
+}
+.process-card-copy h3,
+.process-card-peach .process-card-copy h3,
+.process-card-blue .process-card-copy h3,
+.process-card-lilac .process-card-copy h3,
+.process-card-sand .process-card-copy h3 {
+  color: #17202d;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 750;
+}
+.process-card-peach .process-card-copy { background: #dcffcf; }
+.process-card-blue .process-card-copy { background: #ffe0ea; }
+.process-card-lilac .process-card-copy { background: #d9f8f5; }
+.process-card-sand .process-card-copy { background: #fff0b8; }
+.process-card-copy p {
+  color: #293444;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.process-card-rule { background: rgba(24, 33, 45, 0.14); }
+.process-annotation { display: none; }
+
+@media (max-width: 700px) {
+  .process-board-wrap { padding: 40px 22px 48px; border-radius: 22px; }
+  .process-board { gap: 42px 18px; }
+  .process-card { padding: 10px; border-radius: 15px; }
+  .process-card::before { top: -17px; width: 21px; height: 21px; }
+  .process-card::after { top: -6px; height: 20px; }
+  .process-visual { height: 120px; }
+  .process-card-copy { min-height: 0; padding: 16px 12px 13px; }
+  .process-card-copy h3 { font-size: 1.08rem; }
+  .process-card-copy p { font-size: 0.72rem; }
+}
