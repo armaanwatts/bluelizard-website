@@ -2790,5 +2790,5 @@ em { font-style: normal; }
   .careers-hiring-banner { border-radius: 20px; }
 }
 
-.career-role-banner { display:block; width:min(100%, 420px); max-height:460px; margin:0 0 26px; border-radius:18px; object-fit:cover; object-position:top; }
+.career-role-banner { display:block; width:min(100%, 592px); aspect-ratio:4 / 5; height:auto; max-height:none; margin:0 0 26px; border-radius:18px; object-fit:cover; object-position:top; }
 .career-role-main .btn, .career-opening-copy .btn { width:fit-content; }
