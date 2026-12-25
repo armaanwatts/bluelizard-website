@@ -3096,3 +3096,135 @@ body { background: #F4F7FB !important; color: #07111F !important; }
 .promise-dark .promise-num,
 .promise-dark .promise-top { color: #FFFFFF !important; }
 .promise-dark p { color: rgba(255,255,255,.78) !important; }
+
+
+/* Editorial folder-board treatment for How it works */
+.process {
+  background: #f7f7f5;
+  padding-top: clamp(86px, 10vw, 132px);
+  padding-bottom: clamp(92px, 11vw, 150px);
+}
+.process-intro {
+  max-width: 900px;
+  margin: 0 auto clamp(42px, 6vw, 76px);
+  text-align: center;
+}
+.process-intro .eyebrow { justify-content: center; }
+.process-intro h2 {
+  max-width: 820px;
+  margin: 0 auto 20px;
+  font-size: clamp(3rem, 6vw, 6.2rem);
+  line-height: .9;
+  letter-spacing: -.065em;
+}
+.process-intro h2 em { color: #155BFF; }
+.process-intro > p { max-width: 560px; margin: 0 auto 26px; }
+.process-intro .btn { margin-top: 4px; }
+.process-note { margin: 30px auto 0; text-align: left; }
+
+.process-board-wrap {
+  max-width: 1120px;
+  padding: 18px 24px 30px;
+  background: transparent;
+}
+.process-board {
+  max-width: 980px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 66px 54px;
+}
+.process-card,
+.process-card:nth-child(2),
+.process-card:nth-child(3),
+.process-card:nth-child(4) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: rotate(var(--card-tilt, 0deg));
+}
+.process-card:nth-child(1) { --card-tilt: -1.2deg; }
+.process-card:nth-child(2) { --card-tilt: 1.4deg; }
+.process-card:nth-child(3) { --card-tilt: -1.6deg; }
+.process-card:nth-child(4) { --card-tilt: 1deg; }
+.process-card::before,
+.process-card::after { display: none; }
+.process-card-top {
+  margin: 0 12px 10px;
+  padding: 0;
+  color: #6b7280;
+}
+.process-card-glyph {
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 5px 12px rgba(28, 46, 70, .12);
+}
+.process-visual {
+  height: 220px;
+  margin: 0;
+  border-radius: 4px 18px 18px 18px;
+  background: linear-gradient(160deg, #70d4f5 0%, #3db8e9 100%);
+  box-shadow: 0 18px 24px rgba(34, 101, 139, .18);
+  overflow: visible;
+}
+.process-visual::before {
+  position: absolute;
+  top: -18px;
+  left: 0;
+  width: 34%;
+  height: 28px;
+  border-radius: 14px 14px 0 0;
+  background: #70d4f5;
+  content: '';
+}
+.process-visual::after {
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 12px;
+  content: '';
+  pointer-events: none;
+}
+.process-visual-design,
+.process-visual-connect,
+.process-visual-validate,
+.process-visual-compile { background: linear-gradient(160deg, #70d4f5 0%, #3db8e9 100%); }
+.process-visual-design::before,
+.process-visual-connect::before,
+.process-visual-validate::before,
+.process-visual-compile::before { background: #70d4f5; }
+.process-visual .visual-node,
+.process-visual .sticky-note,
+.process-visual .validate-check,
+.process-visual .code-window { z-index: 2; }
+.process-visual .visual-node { background: rgba(255,255,255,.88); }
+.process-visual .sticky-note { box-shadow: 0 10px 16px rgba(11, 77, 110, .14); }
+.process-card-copy {
+  min-height: 0;
+  padding: 18px 8px 0;
+  background: transparent !important;
+}
+.process-card-copy::before { display: none; }
+.process-card-copy h3 {
+  color: #17202d !important;
+  font-size: clamp(1.45rem, 2vw, 2rem);
+  font-weight: 700;
+}
+.process-card-rule { margin: 9px 0; background: rgba(23, 32, 45, .14); }
+.process-card-copy p { color: #5e6878; font-size: .9rem; }
+.process-annotation { display: block; color: #6d7480; }
+.process-annotation-one { left: -20px; top: 17%; }
+.process-annotation-two { right: -20px; top: 17%; }
+.process-annotation-three { left: -20px; bottom: 14%; }
+.process-annotation-four { right: -20px; bottom: 14%; }
+
+@media (max-width: 700px) {
+  .process { padding-top: 74px; padding-bottom: 88px; }
+  .process-intro h2 { font-size: clamp(2.65rem, 12vw, 4.4rem); }
+  .process-board-wrap { padding: 18px 0 0; }
+  .process-board { gap: 44px 18px; }
+  .process-visual { height: 150px; }
+  .process-card-copy { padding: 15px 4px 0; }
+  .process-card-copy h3 { font-size: 1.28rem; }
+  .process-card-copy p { font-size: .78rem; }
+}
