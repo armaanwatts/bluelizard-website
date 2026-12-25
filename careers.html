@@ -81,8 +81,8 @@
 
 <section class="section career-apply" id="apply">
 <div class="container">
-<div class="section-head split"><div class="section-head-main"><p class="eyebrow">Apply to BlueLizard</p><h2>Send us what you’re <em>building.</em></h2></div><div class="section-head-copy"><p>Share your details and a public resume or portfolio link. Your email client will prepare the application for Careers.</p></div></div>
-<form class="career-form" action="mailto:Careers@bluelizard.sbs?subject=BlueLizard%20careers%20application" method="post" enctype="text/plain">
+<div class="section-head split"><div class="section-head-main"><p class="eyebrow">Apply to BlueLizard</p><h2>Send us what you’re <em>building.</em></h2></div><div class="section-head-copy"><p>Share your details and a public resume or portfolio link. We’ll keep your application securely in our applicant inbox.</p></div></div>
+<form class="career-form" id="careerApplicationForm" novalidate>
 <div class="career-form-grid">
 <label class="career-form-field"><span>Name</span><input required name="Name" type="text" autocomplete="name" placeholder="Your full name"/></label>
 <label class="career-form-field"><span>Email</span><input required name="Email" type="email" autocomplete="email" placeholder="you@example.com"/></label>
@@ -93,8 +93,9 @@
 <label class="career-form-field career-form-field-wide"><span>Role you’re applying for</span><select name="Role"><option>Business Development Intern</option><option>Software Testing Intern</option><option>Frontend Developer Intern</option><option>Product Research Intern</option><option>Python Developer Intern</option><option>UI/UX Design Intern</option><option>Backend Developer Intern</option><option>Content Creation Intern</option><option>General application</option></select></label>
 <label class="career-form-field career-form-field-wide"><span>Tell us about yourself</span><textarea required name="About yourself" rows="5" placeholder="Tell us about your background, what you enjoy building, and why you’d like to work with BlueLizard."></textarea></label>
 </div>
-<button class="btn btn-lime btn-lg" type="submit">Prepare application email</button>
-<p class="career-form-note">Please make sure your resume or portfolio link is public. Sending the form opens your default email client addressed to careers@bluelizard.sbs.</p>
+<button class="btn btn-lime btn-lg" type="submit">Submit application</button>
+<div aria-live="polite" class="form-status career-form-status" role="status"></div>
+<p class="career-form-note">Please make sure your resume or portfolio link is public. Your application is saved securely for the BlueLizard team to review.</p>
 </form>
 </div>
 </section>
@@ -135,5 +136,7 @@
 </div>
 </div>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.5/dist/umd/supabase.min.js"></script>
+<script src="supabase-forms.js"></script>
 </body>
 </html>
