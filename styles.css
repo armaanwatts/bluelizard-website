@@ -2789,3 +2789,6 @@ em { font-style: normal; }
   .career-form-field-wide { grid-column: auto; }
   .careers-hiring-banner { border-radius: 20px; }
 }
+
+.career-role-banner { display:block; width:min(100%, 420px); max-height:460px; margin:0 0 26px; border-radius:18px; object-fit:cover; object-position:top; }
+.career-role-main .btn, .career-opening-copy .btn { width:fit-content; }
