@@ -5,12 +5,8 @@
   const SUPABASE_URL = 'https://agrelzfoswxwtuvmjspu.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_U9D3ziA_mctbfq2jZzQlkg_rVNrLibz';
 
-  if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-    console.error('BlueLizard forms: Supabase client did not load.');
-    return;
-  }
-
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const dbPromise = import('https://esm.sh/@supabase/supabase-js@2.110.5')
+    .then(({ createClient }) => createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY));
 
   const setStatus = (element, message, type) => {
     if (!element) return;
@@ -46,6 +42,7 @@
       submitButton.textContent = 'Sending application…';
       setStatus(status, 'Sending your application securely…', '');
 
+      const db = await dbPromise;
       const { error } = await db.from('career_applications').insert(payload);
 
       if (error) {
@@ -87,6 +84,7 @@
       submitButton.textContent = 'Sending…';
       setStatus(status, 'Sending your enquiry securely…', '');
 
+      const db = await dbPromise;
       const { error } = await db.from('website_enquiries').insert({
         name,
         email,
