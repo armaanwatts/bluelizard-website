@@ -3228,3 +3228,13 @@ body { background: #F4F7FB !important; color: #07111F !important; }
   .process-card-copy h3 { font-size: 1.28rem; }
   .process-card-copy p { font-size: .78rem; }
 }
+
+
+/* Ensure editorial folder surfaces win over legacy card overrides */
+.process-visual,
+.process-visual-design,
+.process-visual-connect,
+.process-visual-validate,
+.process-visual-compile {
+  background: linear-gradient(160deg, #70d4f5 0%, #3db8e9 100%) !important;
+}
