@@ -3002,3 +3002,73 @@ body { background: #080D16; color: #E7EEF7; }
   box-shadow: 0 0 24px rgba(216,255,62,.16);
 }
 .process-intro .btn-dark:hover { background: #E7FF7D !important; }
+
+
+/* Final light theme with neon green accent */
+:root {
+  --sky: #E9F3FF;
+  --sky-deep: #C7E4FF;
+  --line: rgba(7, 17, 31, 0.1);
+  --cloud: #F4F7FB;
+  --white: #FFFFFF;
+  --lime: #D8FF3E;
+}
+body { background: #F4F7FB !important; color: #07111F !important; }
+
+.site-header { background: rgba(244,247,251,.82) !important; }
+.site-header.is-scrolled { background: rgba(255,255,255,.94) !important; border-color: rgba(7,17,31,.08) !important; }
+.primary-nav a { color: #364960 !important; }
+.btn-ghost { color: #07111F !important; border-color: rgba(7,17,31,.16) !important; }
+.btn-ghost:hover { background: rgba(7,17,31,.05) !important; }
+.btn-lime { background: #D8FF3E !important; color: #07111F !important; box-shadow: none !important; }
+.btn-lime:hover { background: #E7FF7D !important; }
+
+.section, .why, .promises, .process, .services, .faq, .feedback, .contact, .careers-roles, .careers-page, .careers-visual {
+  background: #F4F7FB !important;
+  color: #07111F !important;
+}
+.approach { background: #07111F !important; color: #fff !important; }
+
+.section h2, .section h3, .section h4, .why h2, .promises h2, .services h2, .faq h2, .feedback h2, .contact h2 {
+  color: #07111F !important;
+}
+.section-head-copy, .section-head-copy p, .section-lede, .approach-lede, .services-note, .faq-answer, .contact-lede {
+  color: #5B6C82 !important;
+}
+
+.bento-card, .bento-stat, .bento-quote, .promise-light, .service-card, .faq-item, .contact-panel, .career-role, .career-opening-card, .career-form {
+  background: #FFFFFF !important;
+  color: #07111F !important;
+  border-color: rgba(7,17,31,.1) !important;
+}
+.bento-card p, .promise-card p, .service-desc, .service-meta, .quote-by, .founder-email, .founder-person-info p, .career-role-meta, .career-opening-copy p, .career-opening-copy small, .career-form-note {
+  color: #5B6C82 !important;
+}
+.bento-main .bento-words, .bento-main .bento-label, .quote-text, .promise-card h3, .service-title, .faq-item button, .faq-item summary {
+  color: #07111F !important;
+}
+
+.process-board-wrap { background: #F7F7F5 !important; }
+.process-card { background: #FFFFFF !important; border-color: rgba(7,17,31,.1) !important; }
+.process-visual, .process-visual-design, .process-visual-connect, .process-visual-validate, .process-visual-compile { background: #FAFAFA !important; }
+.process-card-copy p { color: #334155 !important; }
+.process-note { background: #FFFFFF !important; border-color: rgba(7,17,31,.1) !important; box-shadow: 0 18px 40px rgba(7,17,31,.08) !important; }
+.process-note p { color: #5B6C82 !important; }
+.process-intro .btn-dark { background: #D8FF3E !important; color: #07111F !important; }
+
+.filter-bar { background: #FFFFFF !important; border-color: rgba(7,17,31,.1) !important; }
+.filter { color: #5B6C82 !important; }
+.filter.is-active { background: #D8FF3E !important; color: #07111F !important; }
+
+.feedback-card-blue { background: #E8F3FF !important; }
+.feedback-card-lime { background: #F1FFD0 !important; }
+.feedback-card-blue .feedback-label, .feedback-card-lime .feedback-label, .feedback-card-blue p, .feedback-card-lime p, .feedback-card-blue .feedback-status, .feedback-card-lime .feedback-status { color: rgba(7,17,31,.68) !important; }
+.feedback-card-blue .feedback-mark, .feedback-card-lime .feedback-mark { color: #155BFF !important; }
+
+.contact-form { background: #FFFFFF !important; }
+.contact-form .field span, .contact-form label { color: #07111F !important; }
+.contact-form input, .contact-form select, .contact-form textarea { background: #FFFFFF !important; color: #07111F !important; border-color: rgba(7,17,31,.14) !important; }
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: #9AA7B8 !important; }
+
+.marquee { background: #FFFFFF !important; color: #5B6C82 !important; }
+.footer, .site-footer { background: #07111F !important; }
