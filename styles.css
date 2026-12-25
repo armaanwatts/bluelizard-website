@@ -2790,5 +2790,8 @@ em { font-style: normal; }
   .careers-hiring-banner { border-radius: 20px; }
 }
 
-.career-role-banner { display:block; width:min(100%, 592px); aspect-ratio:4 / 5; height:auto; max-height:none; margin:0 0 26px; border-radius:18px; object-fit:cover; object-position:top; }
+.career-role-banner { display:block; width:min(100%, 592px); height:740px; aspect-ratio:4 / 5; margin:0 0 26px; border-radius:18px; object-fit:cover; object-position:top; }
 .career-role-main .btn, .career-opening-copy .btn { width:fit-content; }
+@media (max-width: 760px) {
+  .career-role-banner { width:100%; height:min(520px, calc((100vw - 48px) * 1.25)); }
+}
