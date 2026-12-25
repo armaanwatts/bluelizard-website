@@ -40,8 +40,23 @@
     return false;
   };
 
-  const valuesFromForm = (form) => {
+  const fileToBase64 = (file) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
+    reader.onerror = () => reject(new Error('The PDF could not be read. Please try again.'));
+    reader.readAsDataURL(file);
+  });
+
+  const valuesFromForm = async (form) => {
     const data = new FormData(form);
+    const resumeFile = data.get('Resume PDF');
+    let resume_file = null;
+    if (resumeFile instanceof File && resumeFile.size > 0) {
+      resume_file = {
+        filename: resumeFile.name || 'resume.pdf',
+        content: await fileToBase64(resumeFile)
+      };
+    }
     return {
       name: String(data.get('Name') || '').trim(),
       email: String(data.get('Email') || '').trim(),
@@ -49,6 +64,7 @@
       linkedin_profile: String(data.get('LinkedIn profile') || '').trim(),
       github_profile: String(data.get('GitHub profile') || '').trim(),
       resume_url: String(data.get('Resume / portfolio') || '').trim(),
+      resume_file,
       role: String(data.get('Role') || '').trim(),
       about: String(data.get('About yourself') || '').trim()
     };
@@ -62,17 +78,26 @@
 
       const submitButton = careerForm.querySelector('button[type="submit"]');
       const status = careerForm.querySelector('.career-form-status');
-      const payload = valuesFromForm(careerForm);
+      let payload;
       clearErrors(careerForm);
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
       const urlIsValid = (value) => { try { return Boolean(new URL(value)); } catch { return false; } };
+
+      try {
+        payload = await valuesFromForm(careerForm);
+      } catch (error) {
+        return failField(careerForm, status, '[name="Resume PDF"]', error.message || 'The PDF could not be read.');
+      }
 
       if (payload.name.length < 2) return failField(careerForm, status, '[name="Name"]', 'Enter your full name.');
       if (!emailPattern.test(payload.email)) return failField(careerForm, status, '[name="Email"]', 'Enter a valid email address.');
       if (payload.college_institute.length < 2) return failField(careerForm, status, '[name="College / Institute"]', 'Enter your college or institute.');
       if (!urlIsValid(payload.linkedin_profile)) return failField(careerForm, status, '[name="LinkedIn profile"]', 'Enter a valid LinkedIn profile URL.');
       if (!urlIsValid(payload.github_profile)) return failField(careerForm, status, '[name="GitHub profile"]', 'Enter a valid GitHub profile URL.');
-      if (!urlIsValid(payload.resume_url)) return failField(careerForm, status, '[name="Resume / portfolio"]', 'Enter a valid public resume or portfolio URL.');
+      if (payload.resume_url && !urlIsValid(payload.resume_url)) return failField(careerForm, status, '[name="Resume / portfolio"]', 'Enter a valid public resume or portfolio URL.');
+      if (payload.resume_file && !payload.resume_file.filename.toLowerCase().endsWith('.pdf')) return failField(careerForm, status, '[name="Resume PDF"]', 'Upload a PDF file only.');
+      if (payload.resume_file && payload.resume_file.content.length > 7000000) return failField(careerForm, status, '[name="Resume PDF"]', 'Your PDF is too large. Please keep it under 5 MB.');
+      if (!payload.resume_url && !payload.resume_file) return failField(careerForm, status, '[name="Resume / portfolio"]', 'Add either a resume PDF or a public resume/portfolio link.');
       if (payload.about.length < 20) return failField(careerForm, status, '[name="About yourself"]', 'Tell us about yourself in at least 20 characters.');
 
       submitButton.disabled = true;
