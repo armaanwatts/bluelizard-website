@@ -20,6 +20,26 @@
     element.className = `form-status career-form-status is-visible${type ? ` is-${type}` : ''}`;
   };
 
+  const clearErrors = (form) => {
+    form.querySelectorAll('.has-error').forEach((field) => field.classList.remove('has-error'));
+    form.querySelectorAll('[aria-invalid="true"]').forEach((field) => field.setAttribute('aria-invalid', 'false'));
+    form.querySelectorAll('.field-error').forEach((error) => { error.textContent = ''; });
+  };
+
+  const failField = (form, status, selector, message) => {
+    const field = form.querySelector(selector);
+    const wrapper = field?.closest('.field, .career-form-field');
+    const error = wrapper?.querySelector('.field-error');
+    if (wrapper) wrapper.classList.add('has-error');
+    if (field) {
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+    }
+    if (error) error.textContent = message;
+    setStatus(status, message, 'error');
+    return false;
+  };
+
   const valuesFromForm = (form) => {
     const data = new FormData(form);
     return {
@@ -43,16 +63,33 @@
       const submitButton = careerForm.querySelector('button[type="submit"]');
       const status = careerForm.querySelector('.career-form-status');
       const payload = valuesFromForm(careerForm);
+      clearErrors(careerForm);
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const urlIsValid = (value) => { try { return Boolean(new URL(value)); } catch { return false; } };
+
+      if (payload.name.length < 2) return failField(careerForm, status, '[name="Name"]', 'Enter your full name.');
+      if (!emailPattern.test(payload.email)) return failField(careerForm, status, '[name="Email"]', 'Enter a valid email address.');
+      if (payload.college_institute.length < 2) return failField(careerForm, status, '[name="College / Institute"]', 'Enter your college or institute.');
+      if (!urlIsValid(payload.linkedin_profile)) return failField(careerForm, status, '[name="LinkedIn profile"]', 'Enter a valid LinkedIn profile URL.');
+      if (!urlIsValid(payload.github_profile)) return failField(careerForm, status, '[name="GitHub profile"]', 'Enter a valid GitHub profile URL.');
+      if (!urlIsValid(payload.resume_url)) return failField(careerForm, status, '[name="Resume / portfolio"]', 'Enter a valid public resume or portfolio URL.');
+      if (payload.about.length < 20) return failField(careerForm, status, '[name="About yourself"]', 'Tell us about yourself in at least 20 characters.');
 
       submitButton.disabled = true;
       submitButton.textContent = 'Sending application…';
       setStatus(status, 'Sending your application securely…', '');
 
       try {
-        await submitToFunction('career', payload);
+        const result = await submitToFunction('career', payload);
+        if (result.emailSent === false) {
+          setStatus(status, 'Application saved, but the email alert could not be sent. Please email careers@bluelizard.sbs as a backup.', 'error');
+          submitButton.disabled = false;
+          submitButton.textContent = 'Submit application';
+          return;
+        }
       } catch (error) {
         console.error('Career application error:', error);
-        setStatus(status, 'We could not submit this right now. Please email careers@bluelizard.sbs instead.', 'error');
+        setStatus(status, `Application could not be saved: ${error.message || 'unknown server error'}. Please email careers@bluelizard.sbs directly.`, 'error');
         submitButton.disabled = false;
         submitButton.textContent = 'Submit application';
         return;
@@ -79,18 +116,20 @@
       const capability = document.querySelector('#service')?.value || '';
       const role = document.querySelector('#budget')?.value || '';
       const message = document.querySelector('#message')?.value.trim() || '';
+      clearErrors(contactForm);
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-      if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !capability || message.length < 12) {
-        setStatus(status, 'Please complete the highlighted fields before submitting.', 'error');
-        return;
-      }
+      if (name.length < 2) return failField(contactForm, status, '#name', 'Enter your name.');
+      if (!emailPattern.test(email)) return failField(contactForm, status, '#email', 'Enter a valid work email address.');
+      if (!capability) return failField(contactForm, status, '#service', 'Choose the capability you are interested in.');
+      if (message.length < 12) return failField(contactForm, status, '#message', 'Tell us what you are building in at least 12 characters.');
 
       submitButton.disabled = true;
       submitButton.textContent = 'Sending…';
       setStatus(status, 'Sending your enquiry securely…', '');
 
       try {
-        await submitToFunction('enquiry', {
+        const result = await submitToFunction('enquiry', {
           name,
           email,
           company: company || null,
@@ -98,9 +137,15 @@
           role: role || null,
           message
         });
+        if (result.emailSent === false) {
+          setStatus(status, 'Enquiry saved, but the email alert could not be sent. Please email Contact@bluelizard.sbs as a backup.', 'error');
+          submitButton.disabled = false;
+          submitButton.textContent = 'Request early access';
+          return;
+        }
       } catch (error) {
         console.error('Website enquiry error:', error);
-        setStatus(status, 'We could not submit this right now. Please email Contact@bluelizard.sbs instead.', 'error');
+        setStatus(status, `Enquiry could not be saved: ${error.message || 'unknown server error'}. Please email Contact@bluelizard.sbs directly.`, 'error');
         submitButton.disabled = false;
         submitButton.textContent = 'Request early access';
         return;
