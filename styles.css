@@ -2956,3 +2956,35 @@ body { background: #080D16; color: #E7EEF7; }
 
 .service-card.service-feature .service-desc,
 .service-card.service-lime .service-desc { color: rgba(255,255,255,.78) !important; }
+
+
+/* Final dark-theme contrast pass */
+.process-note,
+.process-note p,
+.process-note-mark { color: #C2CFDE !important; }
+
+.process-card-copy h3 { color: #17202D !important; }
+.process-card-copy p,
+.process-card-copy .process-card-rule { color: #334155 !important; }
+.process-card-copy p { opacity: 1 !important; }
+
+.feedback-card-blue .feedback-label,
+.feedback-card-lime .feedback-label,
+.feedback-card-blue p,
+.feedback-card-lime p,
+.feedback-card-blue .feedback-status,
+.feedback-card-lime .feedback-status { color: rgba(255,255,255,.82) !important; }
+
+.feedback-card-blue .feedback-mark,
+.feedback-card-lime .feedback-mark { color: #22D3EE !important; }
+
+.contact-panel,
+.contact-form { background: #101925 !important; border-color: rgba(255,255,255,.12) !important; }
+.contact-form .field span,
+.contact-form label { color: #D8E3F0 !important; }
+.contact-form input,
+.contact-form select,
+.contact-form textarea { background: #0B1420 !important; color: #E7EEF7 !important; border-color: rgba(255,255,255,.16) !important; }
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: #71839A !important; }
+.contact-form .form-note { color: #9AA9BC !important; }
