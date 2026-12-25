@@ -2772,8 +2772,8 @@ em { font-style: normal; }
 .career-opening-copy h3 { margin: 9px 0 10px; font-size: clamp(1.35rem, 2.2vw, 1.9rem); letter-spacing: -.045em; }
 .career-opening-copy p { margin: 0 0 14px; color: var(--muted); font-size: .9rem; line-height: 1.55; }
 .career-opening-copy small { display: block; color: #6d7d91; font-size: .73rem; line-height: 1.5; }
-.career-opening-copy a { display: inline-flex; margin-top: 19px; color: var(--blue); font-size: .83rem; font-weight: 800; }
-.career-opening-copy a:hover { text-decoration: underline; }
+.career-opening-copy a.btn { display: inline-flex; align-items: center; justify-content: center; margin-top: 19px; color: #fff; font-size: .83rem; font-weight: 800; text-decoration: none; }
+.career-opening-copy a.btn:hover { color: #fff; text-decoration: none; background: var(--blue); }
 .career-apply { background: #fff; }
 .career-form { padding: clamp(24px, 4vw, 44px); border: 1px solid var(--line); border-radius: 28px; background: var(--cloud); box-shadow: 0 18px 44px rgba(7,17,31,.06); }
 .career-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 25px; }
