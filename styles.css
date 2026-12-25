@@ -2988,3 +2988,17 @@ body { background: #080D16; color: #E7EEF7; }
 .contact-form input::placeholder,
 .contact-form textarea::placeholder { color: #71839A !important; }
 .contact-form .form-note { color: #9AA9BC !important; }
+
+
+.process-note {
+  background: #101925 !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  box-shadow: 0 18px 40px rgba(0,0,0,.2) !important;
+}
+.process-note p { color: #C2CFDE !important; }
+.process-intro .btn-dark {
+  background: #22D3EE !important;
+  color: #06131B !important;
+  box-shadow: 0 0 24px rgba(34,211,238,.16);
+}
+.process-intro .btn-dark:hover { background: #67E8F9 !important; }
