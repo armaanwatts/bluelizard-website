@@ -3072,3 +3072,27 @@ body { background: #F4F7FB !important; color: #07111F !important; }
 
 .marquee { background: #FFFFFF !important; color: #5B6C82 !important; }
 .footer, .site-footer { background: #07111F !important; }
+
+
+/* Promise card contrast */
+.promise-light .promise-num,
+.promise-light .promise-icon { color: #155BFF !important; }
+.promise-light h3,
+.promise-light p { color: #07111F !important; }
+
+.promise-blue h3,
+.promise-blue p,
+.promise-blue .promise-num,
+.promise-blue .promise-top { color: #FFFFFF !important; }
+.promise-blue p { color: rgba(255,255,255,.82) !important; }
+
+.promise-lime h3,
+.promise-lime .promise-num,
+.promise-lime .promise-top { color: #07111F !important; }
+.promise-lime p { color: rgba(7,17,31,.68) !important; }
+
+.promise-dark h3,
+.promise-dark p,
+.promise-dark .promise-num,
+.promise-dark .promise-top { color: #FFFFFF !important; }
+.promise-dark p { color: rgba(255,255,255,.78) !important; }
