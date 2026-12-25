@@ -2,11 +2,17 @@
 (function () {
   'use strict';
 
-  const SUPABASE_URL = 'https://agrelzfoswxwtuvmjspu.supabase.co';
-  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_U9D3ziA_mctbfq2jZzQlkg_rVNrLibz';
+  const FUNCTION_URL = 'https://agrelzfoswxwtuvmjspu.supabase.co/functions/v1/notify-submission';
 
-  const dbPromise = import('https://esm.sh/@supabase/supabase-js@2.110.5')
-    .then(({ createClient }) => createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY));
+  const submitToFunction = (type, data) => fetch(FUNCTION_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type, data })
+  }).then(async (response) => {
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || 'Submission failed');
+    return result;
+  });
 
   const setStatus = (element, message, type) => {
     if (!element) return;
@@ -42,10 +48,9 @@
       submitButton.textContent = 'Sending application…';
       setStatus(status, 'Sending your application securely…', '');
 
-      const db = await dbPromise;
-      const { error } = await db.from('career_applications').insert(payload);
-
-      if (error) {
+      try {
+        await submitToFunction('career', payload);
+      } catch (error) {
         console.error('Career application error:', error);
         setStatus(status, 'We could not submit this right now. Please email careers@bluelizard.sbs instead.', 'error');
         submitButton.disabled = false;
@@ -84,17 +89,16 @@
       submitButton.textContent = 'Sending…';
       setStatus(status, 'Sending your enquiry securely…', '');
 
-      const db = await dbPromise;
-      const { error } = await db.from('website_enquiries').insert({
-        name,
-        email,
-        company: company || null,
-        capability,
-        role: role || null,
-        message
-      });
-
-      if (error) {
+      try {
+        await submitToFunction('enquiry', {
+          name,
+          email,
+          company: company || null,
+          capability,
+          role: role || null,
+          message
+        });
+      } catch (error) {
         console.error('Website enquiry error:', error);
         setStatus(status, 'We could not submit this right now. Please email Contact@bluelizard.sbs instead.', 'error');
         submitButton.disabled = false;
