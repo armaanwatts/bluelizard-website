@@ -2914,3 +2914,45 @@ body { background: #080D16; color: #E7EEF7; }
 .contact-points li { color: #B8C7D9; }
 
 .marquee { background: #050910; color: #AAB8CA; }
+
+
+/* Dark-mode contrast corrections */
+.section-head-copy,
+.section-head-copy p,
+.section-lede,
+.approach-lede,
+.process-note,
+.services-note,
+.contact-lede { color: #AAB8CA !important; }
+
+.bento-card p,
+.promise-card p,
+.service-desc,
+.service-meta,
+.faq-answer,
+.contact-points li,
+.quote-by,
+.founder-email,
+.founder-person-info p { color: #AAB8CA !important; }
+
+.bento-main .bento-words,
+.bento-main .bento-label,
+.quote-text,
+.promise-card h3,
+.service-title,
+.faq-item button,
+.faq-item summary { color: #E7EEF7 !important; }
+
+.promise-blue,
+.promise-lime,
+.promise-dark { color: #E7EEF7; }
+
+.promise-blue p,
+.promise-lime p,
+.promise-dark p { color: rgba(255,255,255,.78) !important; }
+
+.service-card.service-feature,
+.service-card.service-lime { color: #E7EEF7; }
+
+.service-card.service-feature .service-desc,
+.service-card.service-lime .service-desc { color: rgba(255,255,255,.78) !important; }
