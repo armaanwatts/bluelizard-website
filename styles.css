@@ -3302,3 +3302,24 @@ body { background: #F4F7FB !important; color: #07111F !important; }
   .faq-item summary { padding: 18px; }
   .faq-answer { padding: 0 18px 18px; }
 }
+
+
+/* Keep the final approach stage visible on the light card */
+.bento-main .bento-words span:last-child {
+  color: var(--blue) !important;
+}
+.bento-main .bento-words .icon {
+  color: #7b8795;
+}
+@media (max-width: 900px) {
+  .bento-words {
+    gap: 0 12px;
+    font-size: clamp(2.35rem, 7vw, 3.55rem);
+  }
+}
+@media (max-width: 560px) {
+  .bento-words {
+    font-size: clamp(2rem, 10vw, 2.8rem);
+    gap: 8px;
+  }
+}
