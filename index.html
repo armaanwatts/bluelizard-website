@@ -460,7 +460,7 @@
 <div class="blueprint-intro" data-reveal="">
 <p class="eyebrow">BlueLizard blueprint</p>
 <h2 id="blueprint-title">See the backend<br/><em>before it becomes code.</em></h2>
-<p>Model a request once, then follow the logic through authentication, validation, data and response — all in one visual system.</p>
+<p>Model a request once, then follow the logic through routing, permissions, validation, services, data and response — all in one visual system.</p>
 </div>
 <div class="blueprint-shell" data-reveal="">
 <div class="blueprint-window-bar">
@@ -469,7 +469,7 @@
 <span class="blueprint-live"><i></i>Blueprint</span>
 </div>
 <div class="blueprint-canvas">
-<svg aria-label="Animated BlueLizard backend blueprint showing a request flowing through authentication, validation, database and response" class="blueprint-graph" role="img" viewBox="0 0 980 500" xmlns="http://www.w3.org/2000/svg">
+<svg aria-label="Animated BlueLizard backend blueprint showing request routing, authentication, validation, service logic, database access and response" class="blueprint-graph" role="img" viewBox="0 0 1120 700" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <pattern id="blueprintGrid" height="32" patternUnits="userSpaceOnUse" width="32">
 <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#d9e4f2" stroke-width="1"/>
@@ -478,55 +478,91 @@
 <path d="M0,0 L7,3.5 L0,7 Z" fill="#155BFF"/>
 </marker>
 </defs>
-<rect fill="url(#blueprintGrid)" height="500" width="980"/>
+<rect fill="url(#blueprintGrid)" height="700" width="1120"/>
 <g class="blueprint-links" fill="none" marker-end="url(#blueprintArrow)" stroke="#155BFF" stroke-linecap="round" stroke-width="3">
-<path class="blueprint-flow" d="M190 151 C230 151 235 151 270 151"/>
-<path class="blueprint-flow" d="M450 151 C490 151 500 151 535 151"/>
-<path class="blueprint-flow" d="M715 151 C755 151 760 151 800 151"/>
-<path class="blueprint-flow blueprint-flow-secondary" d="M360 236 C360 300 500 300 535 236"/>
-<path class="blueprint-flow blueprint-flow-secondary" d="M625 236 C625 320 800 320 800 236"/>
+<path class="blueprint-flow" d="M220 116 H280"/>
+<path class="blueprint-flow" d="M470 116 H530"/>
+<path class="blueprint-flow" d="M720 116 H780"/>
+<path class="blueprint-flow blueprint-flow-secondary" d="M875 172 C875 224 125 224 125 280"/>
+<path class="blueprint-flow" d="M220 336 H280"/>
+<path class="blueprint-flow" d="M470 336 H530"/>
+<path class="blueprint-flow" d="M720 336 H780"/>
+<path class="blueprint-flow" d="M875 392 C875 454 625 454 625 500"/>
+<path class="blueprint-flow blueprint-flow-error" d="M625 172 C625 430 375 430 375 500"/>
 </g>
+<g class="blueprint-link-label"><rect height="26" rx="13" width="74" x="222" y="94"/><text x="259" y="111">ROUTE</text></g>
+<g class="blueprint-link-label"><rect height="26" rx="13" width="92" x="462" y="94"/><text x="508" y="111">AUTHORIZED</text></g>
+<g class="blueprint-link-label"><rect height="26" rx="13" width="76" x="878" y="202"/><text x="916" y="219">VALID</text></g>
+<g class="blueprint-link-label blueprint-link-label-error"><rect height="26" rx="13" width="70" x="390" y="438"/><text x="425" y="455">DENIED</text></g>
 <g class="blueprint-node blueprint-node-request">
-<rect height="120" rx="18" width="170" x="20" y="90"/>
-<circle cx="50" cy="122" r="14"/>
-<text class="blueprint-node-kicker" x="76" y="126">TRIGGER</text>
-<text class="blueprint-node-title" x="40" y="166">GET /users</text>
-<text class="blueprint-node-meta" x="40" y="190">Incoming request</text>
+<rect height="112" rx="18" width="190" x="30" y="60"/>
+<circle cx="62" cy="92" r="14"/>
+<text class="blueprint-node-kicker" x="88" y="96">TRIGGER</text>
+<text class="blueprint-node-title" x="50" y="136">GET /users</text>
+<text class="blueprint-node-meta" x="50" y="160">Incoming request</text>
+</g>
+<g class="blueprint-node blueprint-node-route">
+<rect height="112" rx="18" width="190" x="280" y="60"/>
+<circle cx="312" cy="92" r="14"/>
+<text class="blueprint-node-kicker" x="338" y="96">ROUTER</text>
+<text class="blueprint-node-title" x="300" y="136">Match route</text>
+<text class="blueprint-node-meta" x="300" y="160">/users controller</text>
 </g>
 <g class="blueprint-node blueprint-node-auth">
-<rect height="120" rx="18" width="180" x="270" y="90"/>
-<circle cx="300" cy="122" r="14"/>
-<text class="blueprint-node-kicker" x="326" y="126">AUTH</text>
-<text class="blueprint-node-title" x="290" y="166">Verify session</text>
-<text class="blueprint-node-meta" x="290" y="190">Permission check</text>
-</g>
-<g class="blueprint-node blueprint-node-db">
-<rect height="120" rx="18" width="180" x="535" y="90"/>
-<circle cx="565" cy="122" r="14"/>
-<text class="blueprint-node-kicker" x="591" y="126">DATA</text>
-<text class="blueprint-node-title" x="555" y="166">Query users</text>
-<text class="blueprint-node-meta" x="555" y="190">PostgreSQL</text>
-</g>
-<g class="blueprint-node blueprint-node-response">
-<rect height="120" rx="18" width="160" x="800" y="90"/>
-<circle cx="830" cy="122" r="14"/>
-<text class="blueprint-node-kicker" x="856" y="126">OUTPUT</text>
-<text class="blueprint-node-title" x="820" y="166">200 OK</text>
-<text class="blueprint-node-meta" x="820" y="190">JSON response</text>
+<rect height="112" rx="18" width="190" x="530" y="60"/>
+<circle cx="562" cy="92" r="14"/>
+<text class="blueprint-node-kicker" x="588" y="96">AUTH</text>
+<text class="blueprint-node-title" x="550" y="136">Verify session</text>
+<text class="blueprint-node-meta" x="550" y="160">Permission check</text>
 </g>
 <g class="blueprint-node blueprint-node-validate">
-<rect height="100" rx="18" width="180" x="270" y="236"/>
-<circle cx="300" cy="268" r="14"/>
-<text class="blueprint-node-kicker" x="326" y="272">LOGIC</text>
-<text class="blueprint-node-title" x="290" y="307">Validate input</text>
-<text class="blueprint-node-meta" x="290" y="328">Types + rules</text>
+<rect height="112" rx="18" width="190" x="780" y="60"/>
+<circle cx="812" cy="92" r="14"/>
+<text class="blueprint-node-kicker" x="838" y="96">LOGIC</text>
+<text class="blueprint-node-title" x="800" y="136">Validate input</text>
+<text class="blueprint-node-meta" x="800" y="160">Types + rules</text>
 </g>
 <g class="blueprint-node blueprint-node-service">
-<rect height="100" rx="18" width="180" x="535" y="236"/>
-<circle cx="565" cy="268" r="14"/>
-<text class="blueprint-node-kicker" x="591" y="272">SERVICE</text>
-<text class="blueprint-node-title" x="555" y="307">User service</text>
-<text class="blueprint-node-meta" x="555" y="328">Reusable logic</text>
+<rect height="112" rx="18" width="190" x="30" y="280"/>
+<circle cx="62" cy="312" r="14"/>
+<text class="blueprint-node-kicker" x="88" y="316">SERVICE</text>
+<text class="blueprint-node-title" x="50" y="356">User service</text>
+<text class="blueprint-node-meta" x="50" y="380">Reusable logic</text>
+</g>
+<g class="blueprint-node blueprint-node-cache">
+<rect height="112" rx="18" width="190" x="280" y="280"/>
+<circle cx="312" cy="312" r="14"/>
+<text class="blueprint-node-kicker" x="338" y="316">CACHE</text>
+<text class="blueprint-node-title" x="300" y="356">Check cache</text>
+<text class="blueprint-node-meta" x="300" y="380">Fast path</text>
+</g>
+<g class="blueprint-node blueprint-node-db">
+<rect height="112" rx="18" width="190" x="530" y="280"/>
+<circle cx="562" cy="312" r="14"/>
+<text class="blueprint-node-kicker" x="588" y="316">DATA</text>
+<text class="blueprint-node-title" x="550" y="356">Query users</text>
+<text class="blueprint-node-meta" x="550" y="380">PostgreSQL</text>
+</g>
+<g class="blueprint-node blueprint-node-shape">
+<rect height="112" rx="18" width="190" x="780" y="280"/>
+<circle cx="812" cy="312" r="14"/>
+<text class="blueprint-node-kicker" x="838" y="316">TRANSFORM</text>
+<text class="blueprint-node-title" x="800" y="356">Shape response</text>
+<text class="blueprint-node-meta" x="800" y="380">Safe JSON output</text>
+</g>
+<g class="blueprint-node blueprint-node-success">
+<rect height="112" rx="18" width="190" x="530" y="500"/>
+<circle cx="562" cy="532" r="14"/>
+<text class="blueprint-node-kicker" x="588" y="536">OUTPUT</text>
+<text class="blueprint-node-title" x="550" y="576">200 OK</text>
+<text class="blueprint-node-meta" x="550" y="600">JSON response</text>
+</g>
+<g class="blueprint-node blueprint-node-error">
+<rect height="112" rx="18" width="190" x="280" y="500"/>
+<circle cx="312" cy="532" r="14"/>
+<text class="blueprint-node-kicker" x="338" y="536">ERROR PATH</text>
+<text class="blueprint-node-title" x="300" y="576">401 Unauthorized</text>
+<text class="blueprint-node-meta" x="300" y="600">Clear error response</text>
 </g>
 </svg>
 </div>
