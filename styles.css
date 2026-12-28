@@ -3323,3 +3323,185 @@ body { background: #F4F7FB !important; color: #07111F !important; }
     gap: 8px;
   }
 }
+
+
+/* Animated backend blueprint */
+.blueprint-section {
+  background: #F4F7FB;
+  overflow: hidden;
+}
+.blueprint-intro {
+  max-width: 700px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+.blueprint-intro .eyebrow { justify-content: center; }
+.blueprint-intro h2 {
+  margin: 0 0 18px;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: .94;
+  letter-spacing: -.06em;
+}
+.blueprint-intro h2 em {
+  color: #155BFF;
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+.blueprint-intro > p:last-child {
+  max-width: 590px;
+  margin: 0 auto;
+  color: #687991;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.blueprint-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #d7e2ef;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 28px 70px rgba(31, 72, 116, .13);
+}
+.blueprint-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 58px;
+  padding: 0 20px;
+  border-bottom: 1px solid #d7e2ef;
+  background: #f9fbfe;
+  color: #6c7c91;
+  font-size: .72rem;
+}
+.blueprint-dots { display: flex; gap: 6px; }
+.blueprint-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c9d5e3;
+}
+.blueprint-dots i:first-child { background: #ff8d79; }
+.blueprint-dots i:nth-child(2) { background: #ffd15c; }
+.blueprint-dots i:nth-child(3) { background: #6bd58b; }
+.blueprint-path {
+  flex: 1;
+  font-family: var(--font-display);
+  letter-spacing: -.01em;
+}
+.blueprint-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #eaf7d9;
+  color: #4a7b1c;
+  font-size: .65rem;
+  font-weight: 800;
+}
+.blueprint-live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7fc82f;
+  box-shadow: 0 0 0 5px rgba(127, 200, 47, .15);
+  animation: blueprintPulse 1.8s ease-in-out infinite;
+}
+.blueprint-canvas {
+  position: relative;
+  padding: 24px;
+  background: #fbfdff;
+}
+.blueprint-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 360px;
+}
+.blueprint-node rect {
+  fill: rgba(255,255,255,.96);
+  stroke: #c9d8e8;
+  stroke-width: 2;
+  filter: drop-shadow(0 9px 12px rgba(25, 61, 98, .1));
+}
+.blueprint-node circle { fill: #D8FF3E; stroke: #fff; stroke-width: 4; }
+.blueprint-node-kicker {
+  fill: #668099;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+.blueprint-node-title {
+  fill: #07111F;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.6px;
+}
+.blueprint-node-meta {
+  fill: #75869a;
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+.blueprint-node { transform-box: fill-box; transform-origin: center; animation: blueprintNodeFloat 5s ease-in-out infinite; }
+.blueprint-node-auth { animation-delay: -.8s; }
+.blueprint-node-db { animation-delay: -1.6s; }
+.blueprint-node-response { animation-delay: -2.4s; }
+.blueprint-node-validate { animation-delay: -1.2s; }
+.blueprint-node-service { animation-delay: -2s; }
+.blueprint-flow {
+  stroke-dasharray: 11 9;
+  animation: blueprintFlow 2.4s linear infinite;
+}
+.blueprint-flow-secondary {
+  opacity: .55;
+  animation-duration: 3.2s;
+}
+.blueprint-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 22px;
+  border-top: 1px solid #d7e2ef;
+  color: #6c7c91;
+  font-size: .72rem;
+}
+.blueprint-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.blueprint-key {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.blueprint-key-blue { background: #155BFF; }
+.blueprint-key-lime { background: #D8FF3E; border: 1px solid #b4d52f; }
+@keyframes blueprintFlow {
+  to { stroke-dashoffset: -40; }
+}
+@keyframes blueprintPulse {
+  0%, 100% { transform: scale(.8); opacity: .7; }
+  50% { transform: scale(1.25); opacity: 1; }
+}
+@keyframes blueprintNodeFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+@media (max-width: 700px) {
+  .blueprint-intro { margin-bottom: 30px; }
+  .blueprint-canvas { padding: 8px; overflow-x: auto; }
+  .blueprint-graph { min-width: 760px; }
+  .blueprint-window-bar { padding: 0 14px; }
+  .blueprint-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .blueprint-footer { flex-wrap: wrap; padding: 13px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-flow,
+  .blueprint-live i,
+  .blueprint-node { animation: none; }
+}
