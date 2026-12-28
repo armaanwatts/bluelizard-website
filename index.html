@@ -454,6 +454,91 @@
 </div>
 </section>
 
+
+<section aria-labelledby="blueprint-title" class="section blueprint-section" id="blueprint">
+<div class="container">
+<div class="blueprint-intro" data-reveal="">
+<p class="eyebrow">BlueLizard blueprint</p>
+<h2 id="blueprint-title">See the backend<br/><em>before it becomes code.</em></h2>
+<p>Model a request once, then follow the logic through authentication, validation, data and response — all in one visual system.</p>
+</div>
+<div class="blueprint-shell" data-reveal="">
+<div class="blueprint-window-bar">
+<span class="blueprint-dots"><i></i><i></i><i></i></span>
+<span class="blueprint-path">workspace / user-service / request-flow</span>
+<span class="blueprint-live"><i></i>Blueprint</span>
+</div>
+<div class="blueprint-canvas">
+<svg aria-label="Animated BlueLizard backend blueprint showing a request flowing through authentication, validation, database and response" class="blueprint-graph" role="img" viewBox="0 0 980 500" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="blueprintGrid" height="32" patternUnits="userSpaceOnUse" width="32">
+<path d="M 32 0 L 0 0 0 32" fill="none" stroke="#d9e4f2" stroke-width="1"/>
+</pattern>
+<marker id="blueprintArrow" markerHeight="7" markerWidth="7" orient="auto" refX="6" refY="3.5" viewBox="0 0 7 7">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="#155BFF"/>
+</marker>
+</defs>
+<rect fill="url(#blueprintGrid)" height="500" width="980"/>
+<g class="blueprint-links" fill="none" marker-end="url(#blueprintArrow)" stroke="#155BFF" stroke-linecap="round" stroke-width="3">
+<path class="blueprint-flow" d="M190 151 C230 151 235 151 270 151"/>
+<path class="blueprint-flow" d="M450 151 C490 151 500 151 535 151"/>
+<path class="blueprint-flow" d="M715 151 C755 151 760 151 800 151"/>
+<path class="blueprint-flow blueprint-flow-secondary" d="M360 236 C360 300 500 300 535 236"/>
+<path class="blueprint-flow blueprint-flow-secondary" d="M625 236 C625 320 800 320 800 236"/>
+</g>
+<g class="blueprint-node blueprint-node-request">
+<rect height="120" rx="18" width="170" x="20" y="90"/>
+<circle cx="50" cy="122" r="14"/>
+<text class="blueprint-node-kicker" x="76" y="126">TRIGGER</text>
+<text class="blueprint-node-title" x="40" y="166">GET /users</text>
+<text class="blueprint-node-meta" x="40" y="190">Incoming request</text>
+</g>
+<g class="blueprint-node blueprint-node-auth">
+<rect height="120" rx="18" width="180" x="270" y="90"/>
+<circle cx="300" cy="122" r="14"/>
+<text class="blueprint-node-kicker" x="326" y="126">AUTH</text>
+<text class="blueprint-node-title" x="290" y="166">Verify session</text>
+<text class="blueprint-node-meta" x="290" y="190">Permission check</text>
+</g>
+<g class="blueprint-node blueprint-node-db">
+<rect height="120" rx="18" width="180" x="535" y="90"/>
+<circle cx="565" cy="122" r="14"/>
+<text class="blueprint-node-kicker" x="591" y="126">DATA</text>
+<text class="blueprint-node-title" x="555" y="166">Query users</text>
+<text class="blueprint-node-meta" x="555" y="190">PostgreSQL</text>
+</g>
+<g class="blueprint-node blueprint-node-response">
+<rect height="120" rx="18" width="160" x="800" y="90"/>
+<circle cx="830" cy="122" r="14"/>
+<text class="blueprint-node-kicker" x="856" y="126">OUTPUT</text>
+<text class="blueprint-node-title" x="820" y="166">200 OK</text>
+<text class="blueprint-node-meta" x="820" y="190">JSON response</text>
+</g>
+<g class="blueprint-node blueprint-node-validate">
+<rect height="100" rx="18" width="180" x="270" y="236"/>
+<circle cx="300" cy="268" r="14"/>
+<text class="blueprint-node-kicker" x="326" y="272">LOGIC</text>
+<text class="blueprint-node-title" x="290" y="307">Validate input</text>
+<text class="blueprint-node-meta" x="290" y="328">Types + rules</text>
+</g>
+<g class="blueprint-node blueprint-node-service">
+<rect height="100" rx="18" width="180" x="535" y="236"/>
+<circle cx="565" cy="268" r="14"/>
+<text class="blueprint-node-kicker" x="591" y="272">SERVICE</text>
+<text class="blueprint-node-title" x="555" y="307">User service</text>
+<text class="blueprint-node-meta" x="555" y="328">Reusable logic</text>
+</g>
+</svg>
+</div>
+<div class="blueprint-footer">
+<span><i class="blueprint-key blueprint-key-blue"></i>Execution path</span>
+<span><i class="blueprint-key blueprint-key-lime"></i>Visual node</span>
+<span>Generated output remains yours</span>
+</div>
+</div>
+</div>
+</section>
+
 <section class="section process" id="process">
 <div class="container">
 <div class="process-intro" data-reveal="">
