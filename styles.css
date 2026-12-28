@@ -3505,3 +3505,40 @@ body { background: #F4F7FB !important; color: #07111F !important; }
   .blueprint-live i,
   .blueprint-node { animation: none; }
 }
+
+
+/* Expanded backend blueprint graph */
+.blueprint-graph { min-height: 520px; }
+.blueprint-link-label rect {
+  fill: #eef4ff;
+  stroke: #c8d9f5;
+  stroke-width: 1;
+}
+.blueprint-link-label text {
+  fill: #155BFF;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-anchor: middle;
+}
+.blueprint-link-label-error rect {
+  fill: #fff0ed;
+  stroke: #ffd0c7;
+}
+.blueprint-link-label-error text { fill: #d66a58; }
+.blueprint-flow-error {
+  stroke: #ef8c7b;
+  stroke-dasharray: 8 9;
+  animation-duration: 3.4s;
+}
+.blueprint-node-route { animation-delay: -.4s; }
+.blueprint-node-cache { animation-delay: -1.1s; }
+.blueprint-node-shape { animation-delay: -1.8s; }
+.blueprint-node-success { animation-delay: -2.5s; }
+.blueprint-node-error { animation-delay: -3.1s; }
+.blueprint-node-error circle { fill: #ffb5a8; }
+.blueprint-node-error rect { stroke: #f1c7c0; }
+@media (max-width: 700px) {
+  .blueprint-graph { min-width: 860px; min-height: 520px; }
+}
