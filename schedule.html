@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schedule a call | BlueLizard</title>
+<meta name="description" content="Choose a conversation topic and book an available slot with the BlueLizard team.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="schedule.css">
+<script src="schedule.js" defer></script>
+</head>
+<body>
+<header class="site-head"><a href="index.html" aria-label="BlueLizard home"><img src="assets/bluelizard-logo.png" alt="BlueLizard"></a><a href="index.html" class="back">← Back to BlueLizard</a></header>
+<main class="booking-shell">
+<section class="booking-intro"><p class="eyebrow">Talk to the team</p><h1>Let’s build<br>something <em>better.</em></h1><p>Choose what you’d like to discuss and book a time directly with the BlueLizard team.</p><div class="timezone"><span aria-hidden="true">◷</span><span id="timezone-label">Your local time zone</span></div></section>
+<section class="booking-panel" aria-label="Book a call">
+<div id="status" role="status" aria-live="polite" class="status">Loading booking topics…</div>
+<div id="booking-flow" hidden>
+<section class="step"><h2>1. What would you like to discuss?</h2><label class="sr-only" for="topic">Booking topic</label><select id="topic"><option value="">Choose a topic</option></select><p id="topic-info" class="muted"></p></section>
+<section class="step" id="date-step" hidden><div class="step-head"><h2>2. Choose a date</h2><div class="month-controls"><button type="button" id="prev" aria-label="Previous month">‹</button><strong id="month"></strong><button type="button" id="next" aria-label="Next month">›</button></div></div><div class="calendar-heading" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div><div id="calendar" class="calendar" aria-label="Available dates"></div><p id="date-note" class="muted" aria-live="polite"></p></section>
+<section class="step" id="slot-step" hidden><h2 id="slot-title">3. Choose a time</h2><div id="slots" class="slots"></div></section>
+<section class="step" id="details-step" hidden><h2>4. Enter your details</h2><p id="selected-summary" class="summary"></p><form id="booking-form"><label>Full name<input name="name" autocomplete="name" maxlength="120" required></label><label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>Company / organisation (optional)<input name="company" autocomplete="organization" maxlength="150"></label><label>What should we know before the call? (optional)<textarea name="notes" rows="4" maxlength="2000"></textarea></label><label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><p class="muted">Your details are shared with the assigned BlueLizard team member to coordinate your call.</p><button class="confirm" type="submit">Confirm booking</button></form></section>
+</div>
+<section id="confirmed" hidden><div class="check" aria-hidden="true">✓</div><h2>Booking confirmed</h2><div id="confirmation-details" class="confirmation-details"></div><p class="muted">Save your reference and add the appointment to your calendar. The team can coordinate the call using the email address you provided.</p><button id="calendar-download" class="confirm" type="button">Add to calendar</button><a class="secondary-link" href="index.html">Return to BlueLizard</a></section>
+</section>
+</main>
+<footer>© BlueLizard · <a href="mailto:contact@bluelizard.sbs">contact@bluelizard.sbs</a></footer>
+</body>
+</html>
