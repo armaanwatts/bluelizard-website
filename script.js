@@ -479,32 +479,74 @@
 /* Alpha launch announcement */
 (() => {
   const modal = document.getElementById('alphaModal');
-  if (!modal) return;
+  if (!modal || !modal.showModal) return;
+  const effects = modal.querySelector('.alpha-effects');
+  const colors = ['#155bff', '#d8ff3e', '#ffb620', '#ff6384', '#22d3ee', '#fff'];
 
-  const closeButtons = modal.querySelectorAll('[data-alpha-close]');
-  const request = document.getElementById('alphaRequest');
-  const storageKey = 'bluelizard-alpha-launch-dismissed';
+  function celebrate() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !effects.animate) return;
+    const w = effects.clientWidth, h = effects.clientHeight;
+    const edge = Math.max(12, (w - 620) / 2 - 34);
+    function particle(x, y, width, height, color, frames, duration, delay, type) {
+      const el = document.createElement('i');
+      el.className = type;
+      Object.assign(el.style, { left: x+'px', top: y+'px', width: width+'px', height: height+'px', background: color });
+      effects.append(el);
+      el.animate(frames, {duration, delay}).onfinish = () => el.remove();
+    }
+    for (const side of [1, -1]) {
+      const x = side === 1 ? edge : w - edge;
+      // Paper streamers arc inward from both edges.
+      for (let i = 0; i < (w < 600 ? 26 : 46); i++) {
+        const dx = side * Math.random() * Math.min(420, w * .55);
+        const rise = h * (.24 + Math.random() * .39);
+        const frames = Array.from({length: 13}, (_, j) => {
+          const t = j / 12;
+          const y = -4 * rise * t * (1-t) + .42 * h * t * t;
+          return {transform: 'translate(' + (dx*t + 12*Math.sin(t*10)) + 'px,' + y + 'px) rotate(' + (i*47+t*600) + 'deg) rotateX('+t*720+'deg)', opacity: Math.min(1, (1-t)*4)};
+        });
+        particle(x, h*.63, 7, 13, colors[i%6], frames, 2100+Math.random()*1300, 130+Math.random()*480, 'confetti');
+      }
+      for (let burst = 0; burst < 2; burst++) {
+        const cy = h * (burst ? .68 : .22);
+        const cx = x + side * Math.min(40,w*.06);
+        const delay = 180 + burst*1250 + (side === 1 ? 0 : 380);
+        for (let i = 0; i < 16; i++) {
+          const turn = 'rotate(' + i*22.5 + 'deg) ';
+          particle(cx, cy, 3, 21, i%2 ? '#ffb620' : '#22d3ee', [
+            {transform: turn+'translateY(0) scale(.2)', opacity: 1},
+            {transform: turn+'translateY(44px)', opacity: 1, offset: .35},
+            {transform: turn+'translateY(92px) scale(.1)', opacity: 0}
+          ], 820, delay, 'firework');
+        }
+        for (let i = 0; i < 10; i++) {
+          particle(cx + Math.random()*130-65, cy + Math.random()*200-100, 18, 18, i%2 ? '#ffba10' : '#48cfff', [
+            {transform:'scale(0)', opacity:0}, {transform:'scale(1.25)', opacity:1},
+            {transform:'scale(0) rotate(90deg)', opacity:0}
+          ], 970, delay+Math.random()*1900, 'sparkle');
+        }
+      }
+    }
+  }
 
-  const close = () => {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('alpha-modal-open');
-    try { localStorage.setItem(storageKey, '1'); } catch (_) {}
-  };
-
-  const open = () => {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+  function open() {
+    if (document.hidden) return;
+    if (!modal.open) modal.showModal();
     document.body.classList.add('alpha-modal-open');
-  };
-
-  closeButtons.forEach((button) => button.addEventListener('click', close));
-  request?.addEventListener('click', close);
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && modal.classList.contains('is-open')) close();
+    effects.replaceChildren();
+    celebrate();
+    document.removeEventListener('visibilitychange', open);
+  }
+  modal.querySelectorAll('[data-alpha-close], #alphaRequest').forEach(button =>
+    button.addEventListener('click', () => modal.close()));
+  modal.addEventListener('close', () => {
+    document.body.classList.remove('alpha-modal-open');
+    effects.replaceChildren();
   });
-
-  let dismissed = false;
-  try { dismissed = localStorage.getItem(storageKey) === '1'; } catch (_) {}
-  if (!dismissed) window.setTimeout(open, 550);
+  function announce() {
+    if (document.hidden) document.addEventListener('visibilitychange', open);
+    else open();
+  }
+  window.addEventListener('pageshow', event => { if (event.persisted) announce(); });
+  announce();
 })();

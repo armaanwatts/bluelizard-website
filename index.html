@@ -20,7 +20,7 @@
 <link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="assets/fonts/BricolageGrotesque-normal-200-800.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="assets/fonts/Manrope-normal-400-800.woff2" rel="preload" type="font/woff2"/>
-<link href="styles.css?v=20261225-41" rel="stylesheet"/>
+<link href="styles.css?v=20270101-launch2" rel="stylesheet"/>
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -589,7 +589,7 @@
 <p>Not another workflow automation tool. A new interface for backend engineering.</p>
 </div>
 </div>
-<section aria-labelledby="products-title" class="products-section" id="products" style="background: transparent; margin-bottom: clamp(42px, 6vw, 76px)">
+<section aria-labelledby="products-title" class="products-section" id="products" style="background: transparent">
 <div class="section-head split" data-reveal="">
 <div class="section-head-main">
 <p class="eyebrow">Our products</p>
@@ -622,34 +622,6 @@
 </div>
 </article>
 </section>
-<div class="process-board-wrap">
-<span aria-hidden="true" class="process-annotation process-annotation-one">Start with the problem ↗</span>
-<span aria-hidden="true" class="process-annotation process-annotation-two">Make the logic visible ↖</span>
-<span aria-hidden="true" class="process-annotation process-annotation-three">Validate the sweet spot ↘</span>
-<span aria-hidden="true" class="process-annotation process-annotation-four">Ship with ownership ↙</span>
-<div aria-label="BlueLizard workflow" class="process-board">
-<article class="process-card process-card-peach" data-reveal="">
-<div class="process-card-top"><span>Step 1</span><span class="process-card-glyph">01</span></div>
-<div aria-hidden="true" class="process-visual process-visual-design"><span class="visual-node visual-node-a">API</span><span class="visual-node visual-node-b">DB</span><span class="visual-line visual-line-a"></span><span class="visual-line visual-line-b"></span><span class="visual-halo"></span></div>
-<div class="process-card-copy"><h3>Design</h3><div class="process-card-rule"></div><p>Define your modules, APIs and data model in a visual blueprint.</p></div>
-</article>
-<article class="process-card process-card-blue" data-reveal="" style="--delay:.06s">
-<div class="process-card-top"><span>Step 2</span><span class="process-card-glyph">02</span></div>
-<div aria-hidden="true" class="process-visual process-visual-connect"><span class="sticky-note sticky-note-one">Auth</span><span class="sticky-note sticky-note-two">Users</span><span class="sticky-note sticky-note-three">Data</span><span class="visual-connector"></span></div>
-<div class="process-card-copy"><h3>Connect</h3><div class="process-card-rule"></div><p>Connect execution and data pins to express how the system behaves.</p></div>
-</article>
-<article class="process-card process-card-lilac" data-reveal="" style="--delay:.12s">
-<div class="process-card-top"><span>Step 3</span><span class="process-card-glyph">03</span></div>
-<div aria-hidden="true" class="process-visual process-visual-validate"><span class="validate-grid"></span><span class="validate-check"><svg class="icon"><use href="#i-check"></use></svg></span><span class="validate-pulse"></span></div>
-<div class="process-card-copy"><h3>Validate</h3><div class="process-card-rule"></div><p>Check graph structure, types and dependencies before anything ships.</p></div>
-</article>
-<article class="process-card process-card-sand" data-reveal="" style="--delay:.18s">
-<div class="process-card-top"><span>Step 4</span><span class="process-card-glyph">04</span></div>
-<div aria-hidden="true" class="process-visual process-visual-compile"><span class="code-window"><i></i><i></i><i></i><b>compile()</b><small>backend.ts</small></span><span class="compile-spark">✦</span></div>
-<div class="process-card-copy"><h3>Compile</h3><div class="process-card-rule"></div><p>Generate a real backend project you can inspect, modify and deploy.</p></div>
-</article>
-</div>
-</div>
 </div>
 </section>
 
@@ -1047,11 +1019,10 @@
 </div>
 </footer>
 <!-- ============ ALPHA LAUNCH POPUP ============ -->
-<div aria-hidden="true" class="alpha-modal" id="alphaModal">
+<dialog class="alpha-modal" id="alphaModal" aria-labelledby="alphaTitle">
 <div class="alpha-backdrop" data-alpha-close></div>
-<div aria-labelledby="alphaTitle" aria-modal="true" class="alpha-dialog" role="dialog">
-<div aria-hidden="true" class="alpha-popper alpha-popper-left"><span></span><i></i><b></b><em></em></div>
-<div aria-hidden="true" class="alpha-popper alpha-popper-right"><span></span><i></i><b></b><em></em></div>
+<div class="alpha-effects" aria-hidden="true"></div>
+<div class="alpha-dialog">
 <button aria-label="Close alpha launch announcement" class="alpha-close" data-alpha-close type="button"><svg class="icon"><use href="#i-close"></use></svg></button>
 <div class="alpha-dialog-copy">
 <p class="alpha-eyebrow"><span class="alpha-live-dot"></span> Alpha launch</p>
@@ -1074,7 +1045,7 @@
 <p class="alpha-note">Free · Access on request only · Invite only</p>
 </div>
 </div>
-</div>
+</dialog>
 <!-- ============ SERVICE DIALOG ============ -->
 <dialog aria-labelledby="dialogTitle" class="service-dialog" id="serviceDialog">
 <div class="dialog-panel">
@@ -1098,7 +1069,7 @@
 </div>
 </div>
 </dialog>
-<script src="script.js?v=20270101-alpha"></script>
+<script src="script.js?v=20270101-launch2"></script>
 <script type="module" src="supabase-forms-v2.js"></script>
 </body>
 </html>

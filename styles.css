@@ -3548,17 +3548,23 @@ body { background: #F4F7FB !important; color: #07111F !important; }
 .alpha-modal {
   position: fixed;
   inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .25s ease;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 16px;
+  background: transparent;
+  overflow: hidden;
 }
-.alpha-modal.is-open {
-  opacity: 1;
-  pointer-events: auto;
+.alpha-modal[open] { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
+.alpha-modal::backdrop { background: transparent; }
+.alpha-effects { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
+.alpha-effects i { position: absolute; opacity: 0; border-radius: 2px; }
+.alpha-effects .sparkle {
+  clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
 }
 .alpha-backdrop {
   position: absolute;
@@ -3569,19 +3575,20 @@ body { background: #F4F7FB !important; color: #07111F !important; }
 .alpha-dialog {
   position: relative;
   width: min(100%, 620px);
-  max-height: min(760px, calc(100vh - 48px));
-  overflow: hidden;
+  max-height: 100%;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
   border: 1px solid rgba(255,255,255,.82);
   border-radius: 28px;
   background:
     radial-gradient(circle at 12% 8%, rgba(216,255,62,.25), transparent 28%),
     linear-gradient(145deg, #ffffff 0%, #f5f8fc 100%);
   box-shadow: 0 30px 90px rgba(0, 13, 38, .35);
-  transform: translateY(18px) scale(.97);
-  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  animation: alphaReveal .35s ease-out;
 }
-.alpha-modal.is-open .alpha-dialog {
-  transform: translateY(0) scale(1);
+@keyframes alphaReveal {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
 }
 .alpha-dialog-copy {
   position: relative;
@@ -3704,80 +3711,21 @@ body { background: #F4F7FB !important; color: #07111F !important; }
   color: #8a99aa;
   font-size: .72rem;
 }
-.alpha-popper {
-  position: absolute;
-  z-index: 1;
-  top: 42px;
-  width: 52px;
-  height: 92px;
-  opacity: 0;
-  pointer-events: none;
-}
-.alpha-modal.is-open .alpha-popper { animation: alphaPop .85s .16s ease-out forwards; }
-.alpha-popper-left { left: -23px; transform: rotate(-24deg); }
-.alpha-popper-right { right: -23px; transform: rotate(24deg) scaleX(-1); }
-.alpha-popper::before {
-  position: absolute;
-  bottom: 0;
-  left: 8px;
-  width: 37px;
-  height: 58px;
-  border-radius: 10px 10px 16px 16px;
-  background: linear-gradient(150deg, #155bff, #74a2ff);
-  box-shadow: inset -7px 0 rgba(255,255,255,.18);
-  content: "";
-}
-.alpha-popper::after {
-  position: absolute;
-  top: 0;
-  left: 22px;
-  width: 9px;
-  height: 47px;
-  border-radius: 9px;
-  background: #d8ff3e;
-  box-shadow: 0 0 0 5px rgba(216,255,62,.16);
-  content: "";
-}
-.alpha-popper span,
-.alpha-popper i,
-.alpha-popper b,
-.alpha-popper em {
-  position: absolute;
-  z-index: 2;
-  width: 7px;
-  height: 13px;
-  border-radius: 2px;
-  background: #d8ff3e;
-  content: "";
-  animation: alphaConfetti 1s .25s ease-out both;
-}
-.alpha-popper span { top: -12px; left: 17px; transform: rotate(-24deg); }
-.alpha-popper i { top: 2px; left: 2px; background: #ff8d79; transform: rotate(21deg); animation-delay: .3s; }
-.alpha-popper b { top: -17px; left: 34px; background: #155bff; transform: rotate(54deg); animation-delay: .38s; }
-.alpha-popper em { top: 12px; left: 40px; background: #ffd15c; transform: rotate(71deg); animation-delay: .46s; }
 @keyframes alphaPulse {
   0%, 100% { transform: scale(.85); opacity: .7; }
   50% { transform: scale(1.2); opacity: 1; }
 }
-@keyframes alphaPop {
-  0% { opacity: 0; transform: translateY(12px) rotate(0); }
-  65% { opacity: 1; transform: translateY(-5px) rotate(-4deg); }
-  100% { opacity: 1; transform: translateY(0) rotate(-1deg); }
-}
-@keyframes alphaConfetti {
-  0% { opacity: 0; transform: translate(0, 12px) rotate(0) scale(.4); }
-  45% { opacity: 1; }
-  100% { opacity: 1; transform: translate(20px, -38px) rotate(120deg) scale(1); }
-}
 @media (max-width: 620px) {
-  .alpha-dialog-copy { padding: 42px 26px 28px; }
   .alpha-dialog { border-radius: 22px; }
   .alpha-features { grid-template-columns: 1fr; gap: 10px; }
   .alpha-actions { align-items: flex-start; flex-direction: column; gap: 14px; }
-  .alpha-popper { display: none; }
+  .alpha-dialog h2 { font-size: 2.3rem; }
+  .alpha-dialog-copy { padding: 32px 20px 24px; }
+  .alpha-actions { margin-top: 20px; }
+  .alpha-rule { margin: 18px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .alpha-dialog, .alpha-modal, .alpha-live-dot, .alpha-popper, .alpha-popper span, .alpha-popper i, .alpha-popper b, .alpha-popper em { animation: none; transition: none; }
+  .alpha-dialog, .alpha-modal,  .alpha-live-dot { animation: none; transition: none; }
 }
 
 
@@ -3902,16 +3850,6 @@ body { background: #F4F7FB !important; color: #07111F !important; }
   50% { transform: scale(1.12); opacity: .85; }
 }
 body.alpha-modal-open { overflow: hidden; }
-.alpha-dialog { overflow: visible; }
-.alpha-popper { width: 72px; height: 116px; top: 28px; }
-.alpha-popper-left { left: -42px; }
-.alpha-popper-right { right: -42px; }
-.alpha-popper::before { width: 46px; height: 68px; }
-.alpha-popper::after { left: 27px; height: 55px; }
-.alpha-popper span,
-.alpha-popper i,
-.alpha-popper b,
-.alpha-popper em { width: 8px; height: 16px; }
 @media (max-width: 760px) {
   .product-alpha-card { grid-template-columns: 1fr; }
   .product-alpha-visual { min-height: 290px; }
