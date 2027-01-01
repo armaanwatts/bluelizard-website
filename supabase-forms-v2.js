@@ -160,6 +160,7 @@
           company: company || null,
           capability,
           role: role || null,
+          receive_future_updates: contactForm.elements.receive_future_updates?.checked === true,
           message
         });
         if (result.emailSent === false) {

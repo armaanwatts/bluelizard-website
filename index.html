@@ -20,7 +20,7 @@
 <link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="assets/fonts/BricolageGrotesque-normal-200-800.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="assets/fonts/Manrope-normal-400-800.woff2" rel="preload" type="font/woff2"/>
-<link href="styles.css?v=20270101-genie1" rel="stylesheet"/>
+<link href="styles.css?v=20270101-updates" rel="stylesheet"/>
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -940,6 +940,10 @@
 <textarea id="message" name="message" placeholder="What are you building, and what’s getting in the way?" required="" rows="4"></textarea>
 <span aria-live="polite" class="field-error"></span>
 </div>
+<label class="updates-choice">
+<span><strong>Receive future updates</strong><small>Email me about BlueLizard releases and new features.</small></span>
+<input type="checkbox" role="switch" name="receive_future_updates" aria-label="Receive future updates"/>
+</label>
 <button class="btn btn-lime btn-lg btn-block" type="submit">Request early access</button>
 <p class="form-note">Your enquiry is stored securely and sent to the BlueLizard team for follow-up. If you see an error, email Contact@bluelizard.sbs directly.</p>
 <div aria-live="polite" class="form-status" id="formStatus" role="status"></div>
@@ -1070,6 +1074,6 @@
 </div>
 </dialog>
 <script src="script.js?v=20270101-genie1"></script>
-<script type="module" src="supabase-forms-v2.js"></script>
+<script type="module" src="supabase-forms-v2.js?v=20270101-updates"></script>
 </body>
 </html>
