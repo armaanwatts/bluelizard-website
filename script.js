@@ -486,19 +486,21 @@
   function celebrate() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !effects.animate) return;
     const w = effects.clientWidth, h = effects.clientHeight;
+    const rim = (h - modal.querySelector('.alpha-dialog').offsetHeight) / 2;
+    effects.style.setProperty('--rim', rim + 'px');
     const edge = Math.max(12, (w - 620) / 2 - 34);
     function particle(x, y, width, height, color, frames, duration, delay, type) {
       const el = document.createElement('i');
       el.className = type;
       Object.assign(el.style, { left: x+'px', top: y+'px', width: width+'px', height: height+'px', background: color });
       effects.append(el);
-      el.animate(frames, {duration, delay}).onfinish = () => el.remove();
+      el.animate(frames, {duration, delay: delay + 480}).onfinish = () => el.remove();
     }
     for (const side of [1, -1]) {
       const x = side === 1 ? edge : w - edge;
       // Paper streamers arc inward from both edges.
       for (let i = 0; i < (w < 600 ? 26 : 46); i++) {
-        const dx = side * Math.random() * Math.min(420, w * .55);
+        const dx = side * Math.random() * (w <= 720 ? 82 : Math.min(edge + 12, 420));
         const rise = h * (.24 + Math.random() * .39);
         const frames = Array.from({length: 13}, (_, j) => {
           const t = j / 12;
@@ -508,8 +510,8 @@
         particle(x, h*.63, 7, 13, colors[i%6], frames, 2100+Math.random()*1300, 130+Math.random()*480, 'confetti');
       }
       for (let burst = 0; burst < 2; burst++) {
-        const cy = h * (burst ? .68 : .22);
-        const cx = x + side * Math.min(40,w*.06);
+        const cy = w <= 720 ? (burst ? h - rim : rim) : h * (burst ? .68 : .22);
+        const cx = x + side * (w <= 720 ? Math.min(75, rim * .65) : 40);
         const delay = 180 + burst*1250 + (side === 1 ? 0 : 380);
         for (let i = 0; i < 16; i++) {
           const turn = 'rotate(' + i*22.5 + 'deg) ';
@@ -520,10 +522,13 @@
           ], 820, delay, 'firework');
         }
         for (let i = 0; i < 10; i++) {
-          particle(cx + Math.random()*130-65, cy + Math.random()*200-100, 18, 18, i%2 ? '#ffba10' : '#48cfff', [
+          const onEdge = w <= 720 && (i % 2 === 0 || rim < 45);
+          const sx = onEdge ? x - 9 : cx + Math.random()*110 - 55;
+          const sy = onEdge ? h * (.08 + i * .08) : cy + Math.random()*160 - 80;
+          particle(sx, sy, 18, 18, i%2 ? '#ffba10' : '#48cfff', [
             {transform:'scale(0)', opacity:0}, {transform:'scale(1.25)', opacity:1},
             {transform:'scale(0) rotate(90deg)', opacity:0}
-          ], 970, delay+Math.random()*1900, 'sparkle');
+          ], 970, delay+i*185, 'sparkle');
         }
       }
     }
@@ -532,6 +537,10 @@
   function open() {
     if (document.hidden) return;
     if (!modal.open) modal.showModal();
+    else modal.querySelector('.alpha-dialog').getAnimations().forEach(animation => {
+      animation.currentTime = 0;
+      animation.play();
+    });
     document.body.classList.add('alpha-modal-open');
     effects.replaceChildren();
     celebrate();
