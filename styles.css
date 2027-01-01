@@ -3779,3 +3779,142 @@ body { background: #F4F7FB !important; color: #07111F !important; }
 @media (prefers-reduced-motion: reduce) {
   .alpha-dialog, .alpha-modal, .alpha-live-dot, .alpha-popper, .alpha-popper span, .alpha-popper i, .alpha-popper b, .alpha-popper em { animation: none; transition: none; }
 }
+
+
+/* Our products */
+.products-section { background: #f4f7fb; }
+.products-section .section-head { margin-bottom: 34px; }
+.product-alpha-card {
+  display: grid;
+  grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr);
+  overflow: hidden;
+  border: 1px solid #d8e3ef;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 26px 70px rgba(31,72,116,.12);
+}
+.product-alpha-visual {
+  position: relative;
+  display: grid;
+  min-height: 370px;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(216,255,62,.22), transparent 28%),
+    linear-gradient(145deg, #071b55 0%, #155bff 58%, #22d3ee 100%);
+}
+.product-alpha-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .25;
+  background-image: linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+.product-alpha-glow {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: rgba(216,255,62,.35);
+  filter: blur(55px);
+  animation: productAlphaGlow 4s ease-in-out infinite;
+}
+.product-alpha-mark {
+  position: relative;
+  z-index: 1;
+  width: min(78%, 300px);
+  filter: drop-shadow(0 20px 20px rgba(0,10,44,.28));
+  animation: productAlphaFloat 5s ease-in-out infinite;
+}
+.product-alpha-chip {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 999px;
+  background: rgba(6,19,58,.38);
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  backdrop-filter: blur(8px);
+}
+.product-alpha-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 54px;
+}
+.product-alpha-content .eyebrow { margin-bottom: 14px; }
+.product-alpha-content h3 {
+  margin: 0 0 14px;
+  color: #07111f;
+  font-size: clamp(2.5rem, 5vw, 4.3rem);
+  letter-spacing: -.065em;
+}
+.product-alpha-content > p:not(.eyebrow) {
+  max-width: 520px;
+  margin: 0;
+  color: #687991;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.product-alpha-points {
+  display: grid;
+  gap: 12px;
+  margin: 26px 0 30px;
+  padding: 0;
+  list-style: none;
+}
+.product-alpha-points li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #1d2c42;
+  font-size: .92rem;
+}
+.product-alpha-points li span {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  place-items: center;
+  border-radius: 50%;
+  background: #efffc2;
+  color: #6e9c08;
+  font-weight: 900;
+}
+.product-alpha-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.product-alpha-actions .btn { display: inline-flex; align-items: center; gap: 10px; }
+.product-alpha-actions > span { color: #8a99aa; font-size: .75rem; }
+@keyframes productAlphaFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+@keyframes productAlphaGlow {
+  0%, 100% { transform: scale(.86); opacity: .45; }
+  50% { transform: scale(1.12); opacity: .85; }
+}
+body.alpha-modal-open { overflow: hidden; }
+.alpha-dialog { overflow: visible; }
+.alpha-popper { width: 72px; height: 116px; top: 28px; }
+.alpha-popper-left { left: -42px; }
+.alpha-popper-right { right: -42px; }
+.alpha-popper::before { width: 46px; height: 68px; }
+.alpha-popper::after { left: 27px; height: 55px; }
+.alpha-popper span,
+.alpha-popper i,
+.alpha-popper b,
+.alpha-popper em { width: 8px; height: 16px; }
+@media (max-width: 760px) {
+  .product-alpha-card { grid-template-columns: 1fr; }
+  .product-alpha-visual { min-height: 290px; }
+  .product-alpha-content { padding: 34px 26px 38px; }
+  .product-alpha-actions { align-items: flex-start; flex-direction: column; gap: 12px; }
+}
