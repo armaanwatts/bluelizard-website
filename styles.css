@@ -3918,3 +3918,19 @@ body.alpha-modal-open { overflow: hidden; }
   .product-alpha-content { padding: 34px 26px 38px; }
   .product-alpha-actions { align-items: flex-start; flex-direction: column; gap: 12px; }
 }
+
+
+/* Alpha artwork-inspired background */
+.product-alpha-visual {
+  background:
+    radial-gradient(circle at 48% 48%, rgba(137,190,255,.34), transparent 27%),
+    linear-gradient(132deg, #071a51 0%, #123baf 27%, #155bff 61%, #20c8eb 100%);
+}
+.product-alpha-visual::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4,14,48,.18), transparent 42%, rgba(17,214,239,.08));
+  content: "";
+  pointer-events: none;
+}
+.product-alpha-grid { opacity: .32; background-size: 34px 34px; }
