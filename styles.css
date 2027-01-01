@@ -3542,3 +3542,240 @@ body { background: #F4F7FB !important; color: #07111F !important; }
 @media (max-width: 700px) {
   .blueprint-graph { min-width: 860px; min-height: 520px; }
 }
+
+
+/* Alpha launch popup */
+.alpha-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.alpha-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.alpha-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 14, 30, .58);
+  backdrop-filter: blur(10px);
+}
+.alpha-dialog {
+  position: relative;
+  width: min(100%, 620px);
+  max-height: min(760px, calc(100vh - 48px));
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.82);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(216,255,62,.25), transparent 28%),
+    linear-gradient(145deg, #ffffff 0%, #f5f8fc 100%);
+  box-shadow: 0 30px 90px rgba(0, 13, 38, .35);
+  transform: translateY(18px) scale(.97);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.alpha-modal.is-open .alpha-dialog {
+  transform: translateY(0) scale(1);
+}
+.alpha-dialog-copy {
+  position: relative;
+  z-index: 2;
+  padding: 48px 54px 40px;
+}
+.alpha-close {
+  position: absolute;
+  z-index: 4;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid #d8e1ec;
+  border-radius: 50%;
+  background: rgba(255,255,255,.72);
+  color: #0a1627;
+  cursor: pointer;
+}
+.alpha-close:hover { background: #d8ff3e; border-color: #d8ff3e; }
+.alpha-close .icon { width: 16px; height: 16px; }
+.alpha-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  color: #58708d;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.alpha-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #83b90c;
+  box-shadow: 0 0 0 5px rgba(216,255,62,.35);
+  animation: alphaPulse 1.7s ease-in-out infinite;
+}
+.alpha-dialog h2 {
+  margin: 0 0 13px;
+  color: #07111f;
+  font-size: clamp(2.5rem, 6vw, 4.6rem);
+  line-height: .92;
+  letter-spacing: -.065em;
+}
+.alpha-dialog h2 em {
+  color: #155bff;
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+.alpha-lede {
+  max-width: 470px;
+  margin: 0;
+  color: #65758a;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.alpha-rule {
+  height: 1px;
+  margin: 28px 0 22px;
+  background: #dbe5ef;
+}
+.alpha-feature-label {
+  margin: 0 0 13px;
+  color: #7a8ca3;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.alpha-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.alpha-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #1b2b41;
+  font-size: .92rem;
+  line-height: 1.3;
+}
+.alpha-features li span {
+  display: grid;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: #efffc2;
+  color: #6e9c08;
+  font-size: .82rem;
+  font-weight: 900;
+}
+.alpha-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 30px;
+}
+.alpha-actions .btn { display: inline-flex; align-items: center; gap: 10px; }
+.alpha-later {
+  border: 0;
+  background: transparent;
+  color: #718198;
+  cursor: pointer;
+  font: inherit;
+}
+.alpha-later:hover { color: #155bff; }
+.alpha-note {
+  margin: 20px 0 0;
+  color: #8a99aa;
+  font-size: .72rem;
+}
+.alpha-popper {
+  position: absolute;
+  z-index: 1;
+  top: 42px;
+  width: 52px;
+  height: 92px;
+  opacity: 0;
+  pointer-events: none;
+}
+.alpha-modal.is-open .alpha-popper { animation: alphaPop .85s .16s ease-out forwards; }
+.alpha-popper-left { left: -23px; transform: rotate(-24deg); }
+.alpha-popper-right { right: -23px; transform: rotate(24deg) scaleX(-1); }
+.alpha-popper::before {
+  position: absolute;
+  bottom: 0;
+  left: 8px;
+  width: 37px;
+  height: 58px;
+  border-radius: 10px 10px 16px 16px;
+  background: linear-gradient(150deg, #155bff, #74a2ff);
+  box-shadow: inset -7px 0 rgba(255,255,255,.18);
+  content: "";
+}
+.alpha-popper::after {
+  position: absolute;
+  top: 0;
+  left: 22px;
+  width: 9px;
+  height: 47px;
+  border-radius: 9px;
+  background: #d8ff3e;
+  box-shadow: 0 0 0 5px rgba(216,255,62,.16);
+  content: "";
+}
+.alpha-popper span,
+.alpha-popper i,
+.alpha-popper b,
+.alpha-popper em {
+  position: absolute;
+  z-index: 2;
+  width: 7px;
+  height: 13px;
+  border-radius: 2px;
+  background: #d8ff3e;
+  content: "";
+  animation: alphaConfetti 1s .25s ease-out both;
+}
+.alpha-popper span { top: -12px; left: 17px; transform: rotate(-24deg); }
+.alpha-popper i { top: 2px; left: 2px; background: #ff8d79; transform: rotate(21deg); animation-delay: .3s; }
+.alpha-popper b { top: -17px; left: 34px; background: #155bff; transform: rotate(54deg); animation-delay: .38s; }
+.alpha-popper em { top: 12px; left: 40px; background: #ffd15c; transform: rotate(71deg); animation-delay: .46s; }
+@keyframes alphaPulse {
+  0%, 100% { transform: scale(.85); opacity: .7; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+@keyframes alphaPop {
+  0% { opacity: 0; transform: translateY(12px) rotate(0); }
+  65% { opacity: 1; transform: translateY(-5px) rotate(-4deg); }
+  100% { opacity: 1; transform: translateY(0) rotate(-1deg); }
+}
+@keyframes alphaConfetti {
+  0% { opacity: 0; transform: translate(0, 12px) rotate(0) scale(.4); }
+  45% { opacity: 1; }
+  100% { opacity: 1; transform: translate(20px, -38px) rotate(120deg) scale(1); }
+}
+@media (max-width: 620px) {
+  .alpha-dialog-copy { padding: 42px 26px 28px; }
+  .alpha-dialog { border-radius: 22px; }
+  .alpha-features { grid-template-columns: 1fr; gap: 10px; }
+  .alpha-actions { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .alpha-popper { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alpha-dialog, .alpha-modal, .alpha-live-dot, .alpha-popper, .alpha-popper span, .alpha-popper i, .alpha-popper b, .alpha-popper em { animation: none; transition: none; }
+}
