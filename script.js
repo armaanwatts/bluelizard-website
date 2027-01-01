@@ -474,3 +474,37 @@
     });
   }
 })();
+
+
+/* Alpha launch announcement */
+(() => {
+  const modal = document.getElementById('alphaModal');
+  if (!modal) return;
+
+  const closeButtons = modal.querySelectorAll('[data-alpha-close]');
+  const request = document.getElementById('alphaRequest');
+  const storageKey = 'bluelizard-alpha-launch-dismissed';
+
+  const close = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('alpha-modal-open');
+    try { localStorage.setItem(storageKey, '1'); } catch (_) {}
+  };
+
+  const open = () => {
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('alpha-modal-open');
+  };
+
+  closeButtons.forEach((button) => button.addEventListener('click', close));
+  request?.addEventListener('click', close);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal.classList.contains('is-open')) close();
+  });
+
+  let dismissed = false;
+  try { dismissed = localStorage.getItem(storageKey) === '1'; } catch (_) {}
+  if (!dismissed) window.setTimeout(open, 550);
+})();
